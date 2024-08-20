@@ -90,7 +90,7 @@ Prerequisites:
     ```
     cd ~
     
-    git clone https://github.com/framosgmbh/framos-jetson-drivers.git
+    git clone https://github.com/framosimaging/framos-jetson-drivers.git
     ```
 
 2. Compile kernel modules(nvidia-oot) and device tree overlays
@@ -152,7 +152,7 @@ Prerequisites:
     ```
     cd ~
     
-    git clone https://github.com/framosgmbh/framos-jetson-drivers.git
+    git clone https://github.com/framosimaging/framos-jetson-drivers.git
     ```
 3. Copy & replace Nvidia clean L4T source files & folders with Framos modified files & folders from github
     ```
