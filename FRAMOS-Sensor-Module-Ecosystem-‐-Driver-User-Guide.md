@@ -36,8 +36,6 @@
 &nbsp;
 # 1. Getting Started
 
-Getting started with [FRAMOS Sensor Module Ecosystem](https://www.framos.com/en/fsm-startup).
-
 This document contains driver installation instructions for FRAMOS Sensor Module Ecosystem on Nvidia Jetson platforms.
 
 
