@@ -119,7 +119,7 @@ Prerequisites:
     sudo mkdir /opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware /opt/framos/.
     ```
-7. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosgmbh/framos-jetson-drivers/wiki/Configuration-of-Image-Sensors-on-the-Jetson-platform-(Target-System))
+7. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/Configuration-of-Image-Sensors-on-the-Jetson-platform-(Target-System))
 
 ### 1.2.2 Cross-Compile on host system(Ubuntu 22.04)
 
@@ -206,7 +206,7 @@ Prerequisites:
         
         sudo ./flash.sh jetson-orin-nano-devkit-nvme internal
         ```
-11. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosgmbh/framos-jetson-drivers/wiki/Configuration-of-Image-Sensors-on-the-Jetson-platform-(Target-System))
+11. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/Configuration-of-Image-Sensors-on-the-Jetson-platform-(Target-System))
 
 ## 1.3 Configuration of Image Sensors on the Jetson platform(Target System)
 The device tree overlay is used for configuration of Jetson platforms, and it must be applied before using the image sensor. The device tree overlay file defines FPA, sensor, connector on which the sensor will be used and number of CSI lanes. The overlay files are automatically installed to the `/boot/framos/dtbo` directory with the image sensor driver package. The overlays can be applied with the `jetson-config-camera` tool, which is available in two versions: interactive and command line. Both versions are located in the  `/usr/bin` directory.
