@@ -1,0 +1,746 @@
+<font size = "6"> **FRAMOS Sensor Module Ecosystem - Driver Binary User Guide** </font>
+
+<font size = "5"> Version Info </font> <br>
+Version: 3.5.0
+
+# Table of Contents
+- [Table of Contents](#table-of-contents)
+- [1. Getting Started](#1-getting-started)
+	- [1.1 Prerequisites](#11-prerequisites)
+		- [1.1.1 Platform Preparations](#111-platform-preparations)
+		- [1.1.2 Mounting and Exchanging FSM on Target Board](#112-mounting-and-exchanging-fsm-on-target-board)
+	- [1.2 Installation on Target System](#12-installation-on-target-system)
+		- [1.2.1 Installation of Packages](#121-installation-of-packages)
+		- [1.2.2 Configuration of Image Sensors (Interactive)](#122-configuration-of-image-sensors-interactive)
+- [2. Technology Specific Procedures](#2-technology-specific-procedures)
+	- [2.1 GMSL Technology](#21-gmsl-technology)
+		- [2.1.1 Hardware Connection](#211-hardware-connection)
+		- [2.1.2 Software Configuration](#212-software-configuration)
+	- [2.2 LVDS/SLVS Technology](#22-lvdsslvs-technology)
+		- [2.2.1 CrossLink Configuration](#221-crosslink-configuration)
+			- [2.2.1.1 SRAM Configuration via I2C Bus(FPA-4.A/AGX only)](#2211-sram-configuration-via-i2c-busfpa-4aagx-only)
+			- [2.2.1.2 SRAM Configuration via I2C Bus(FPA-4.A/TXA only)](#2212-sram-configuration-via-i2c-busfpa-4atxa-only)
+			- [2.2.1.3 SRAM Configuration via SPI](#2213-sram-configuration-via-spi)
+			- [2.2.1.4 Flash Programming via SPI (Permanent)](#2214-flash-programming-via-spi-permanent)
+		- [2.2.2 Configured firmware on CrossLink (AGX Orin only)](#222-configured-firmware-on-crosslink-agx-orin-only)
+		- [2.2.3 Slave mode triggering and synchronization (LVDS/SLVS sensors) (AGX Orin only)](#223-slave-mode-triggering-and-synchronization-lvdsslvs-sensors-agx-orin-only)
+		- [2.2.4 Using CrossLink with GMSL (AGX Orin only)](#224-using-crosslink-with-gmsl-agx-orin-only)
+	- [2.3 EVS Technology (AGX Orin only)](#23-evs-technology-agx-orin-only)
+		- [2.3.1 Crosslink-NX](#231-crosslink-nx)
+		- [2.3.2 Streaming with EVS sensor](#232-streaming-with-evs-sensor)
+		- [2.3.3 FSM EEPROM](#233-fsm-eeprom)
+	- [2.4 ToF Technology (AGX Orin only)](#24-tof-technology-agx-orin-only)
+		- [2.4.1 FSA FW update](#241-fsa-fw-update)
+- [3. Advanced Driver Functionality](#3-advanced-driver-functionality)
+	- [3.1 Synchronized Streaming](#31-synchronized-streaming)
+- [4. Appendix](#4-appendix)
+	- [4.1 Uninstallation](#41-uninstallation)
+		- [4.1.1 Uninstall specific Sensor Driver Package](#411-uninstall-specific-sensor-driver-package)
+	- [4.2 Configuration of Image Sensors (Command line)](#42-configuration-of-image-sensors-command-line)
+	- [4.3 Known Issues](#43-known-issues)
+		- [Driver issues](#driver-issues)
+- [5. Revision History](#5-revision-history)
+
+
+&nbsp;
+# 1. Getting Started
+
+Getting started with [FRAMOS Sensor Module Ecosystem](https://www.framos.com/en/fsm-startup).
+
+This document contains driver-binary installation instructions for FRAMOS Sensor Module Ecosystem on Nvidia Jetson platforms.
+
+
+## 1.1 Prerequisites
+
+- Supported Nvidia Jetson platforms
+  - Jetson AGX Orin
+  - Jetson Orin Nano
+  - Jetson Orin NX
+- Nvidia Jetson platform flashed with Nvidia JetPack 6.0 (L4T 36.3)
+  - It can be downloaded from [SDK Manager](https://developer.nvidia.com/embedded/downloads#?search=SDK) with its [SDK Manager Download Instructions](https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html). Log in required.
+  - To install JetPack on your host machine, please follow these instructions [SDK Manager Install Instructions](https://docs.nvidia.com/sdk-manager/install-with-sdkm-jetson/index.html).
+  - **Note**: When flash process finishes and system boots up, you will be asked to create a user with other settings as well. Username and password will be needed for transferring files from host to target.
+- Nvidia Jetson platform (Target System) connected to Internet
+
+### 1.1.1 Platform Preparations
+
+Image processing and displaying consumes most of the CPUs power. To increase the performance of applications and overall performance, CPU boost is a viable option.
+Power modes and efficiency of the mode is described in [Development Guide](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/index.html), chapter "Platform Power and Performance".
+
+### 1.1.2 Mounting and Exchanging FSM on Target Board
+**CAUTION:** Not following this procedure may cause permanent damage to the image sensor module!
+
+Procedure:
+
+1. Power off the Target System and unplug DC power.
+
+2. Connect the FSM to the appropriate FSA module, the FSA to an appropriate FPA module, and connect the assembly to the Jetson platform.
+
+    **Note:** **On the FSA module, SW1 - rotary switch** is used to select the clock source (INCK) that goes to the sensor - FSM module and is required for sensor operation. It is possible to choose that the clock is generated from an oscillator located on the FSA board (rotary switch position at 1) or that the clock is generated by a Jetson platform (rotary switch position at 2 or 3). Refer to FSM_Hardware_UserGuide document. Both capabilities are implemented in the driver and the device tree, it is only necessary to place the rotary switch on the FSA module in the desired position.
+
+    **Warning:** Wrong FPAs / FSAs can lead to permanent damage to the FSM! Use only compatible FPA / FSA listed in the Datasheet of the FSM!
+
+3. Replug DC power and power on the Target.
+
+## 1.2 Installation on Target System
+
+### 1.2.1 Installation of Packages
+
+1. Download image sensor driver package on the Target System.
+
+   - Download `framos-imx662-driver_*_arm64.deb`, for example, Sony IMX662
+
+2. Install the image sensor driver package on the system, for example, Sony IMX662
+
+   ```
+   cd ~/Downloads
+   sudo apt install ./framos-imx662-driver_*_arm64.deb
+   ```
+
+3. Reboot the system
+
+
+### 1.2.2 Configuration of Image Sensors (Interactive)
+The device tree overlay is used for configuration of Jetson platforms, and it must be applied before using the image sensor. The device tree overlay file defines FPA, sensor, connector on which the sensor will be used and number of CSI lanes. The overlay files are automatically installed to the `/boot/framos/dtbo` directory with the image sensor driver package. The overlays can be applied with the `jetson-config-camera` tool, which is available in two versions: interactive and command line. Both versions are located in the  `/usr/bin` directory. For more details about command line version, see [Appendix](#42-configuration-of-image-sensors-command-line).
+
+The interactive version of the `jetson-config-camera` tool can be started with the following command:
+
+```
+sudo jetson-config-camera.py
+```
+The window, as shown below, will open in the terminal. Menus can be navigated using arrow keys and ENTER. Instructions for applying device tree overlays are displayed in the window.
+
+For Jetson AGX Orin:
+```
+  =================== Jetson Config Camera v2.0.0 ====================
+ |                                                                    |
+ |                                                                    |
+ |             Select attached FPA to your Jetson device:             |
+ |                                                                    |
+ |                            FPA-4.A/AGX                             |
+ |                            FPA-4.A/TXA                             |
+ |                                Exit                                |
+ |                                                                    |
+ |                                                                    |
+ |                                                                    |
+  ====================================================================
+```
+
+For Jetson Orin Nano & Jetson Orin NX:
+```
+  =================== Jetson Config Camera v2.0.0 ====================
+ |                                                                    |
+ |                                                                    |
+ |             Select attached FPA to your Jetson device:             |
+ |                                                                    |
+ |                             FPA-A/P22                              |
+ |                                Exit                                |
+ |                                                                    |
+ |                                                                    |
+ |                                                                    |
+  ====================================================================
+```
+
+Available options in the example windows above represent FRAMOS Processor Adaptor, and they are platform specific. Available options in the example windows below represent camera (sensor) connectors, and they are platform specific. On Jetson AGX Orin there are four connectors on the FPA named `J5-J8`.
+Jetson Orin Nano & Jetson Orin NX have two camera connectors:  `CAM0` and `CAM1`. After selecting the correct FPA and a connector, for example the `J5` on the Jetson AGX Orin, a sensor, number of lanes and GMSL configuration must be selected in following steps.
+
+```
+ =================== Jetson Config Camera v2.0.0 ====================
+ |                                                                    |
+ |                                                                    |
+ |             Configure camera connector on FPA-4.A/AGX:             |
+ |                                                                    |
+ |                            Configure J5                            |
+ |                            Configure J6                            |
+ |                            Configure J7                            |
+ |                            Configure J8                            |
+ |                                None                                |
+ |                                                                    |
+ |                                Back                                |
+ |                                                                    |
+ |                                                                    |
+ |                                                                    |
+   ====================================================================
+```
+
+```
+   =================== Jetson Config Camera v2.0.0 ====================
+ |                                                                    |
+ |                                                                    |
+ |          Configure an image sensor on J5 on FPA-4.A/AGX:           |
+ |                                                                    |
+ |                               IMX565                               |
+ |                               IMX577                               |
+ |                               IMX662                               |
+ |                               IMX676                               |
+ |                               IMX678                               |
+ |                               IMX900                               |
+ |                                None                                |
+ |                                                                    |
+ |                                Back                                |
+ |                                                                    |
+ |                                                                    |
+ |                                                                    |
+  ====================================================================
+```
+
+```
+  =================== Jetson Config Camera v2.0.0 ====================
+ |                                                                    |
+ |                                                                    |
+ |     Configure number of lanes for IMX565 on J5 on FPA-4.A/AGX:     |
+ |                                                                    |
+ |                              2 lanes                               |
+ |                              4 lanes                               |
+ |                                None                                |
+ |                                                                    |
+ |                                Back                                |
+ |                                                                    |
+ |                                                                    |
+ |                                                                    |
+  ====================================================================
+```
+
+
+```
+  =================== Jetson Config Camera v2.0.0 ====================
+ |                                                                    |
+ |                                                                    |
+ |     Configure GMSL for 2 lanes on IMX565 on J5 on FPA-4.A/AGX:     |
+ |                                                                    |
+ |                              No GMSL                               |
+ |                                GMSL                                |
+ |                                                                    |
+ |                                Back                                |
+ |                                                                    |
+ |                                                                    |
+ |                                                                    |
+  ====================================================================
+```
+
+System reboot is required after applying a device tree overlay. Selecting option `Save and reboot to reconfigure` will reboot the system automatically.
+
+```
+  =================== Jetson Config Camera v2.0.0 ====================
+ |                                                                    |
+ |                                                                    |
+ |             Configure camera connector on FPA-4.A/AGX              |
+ |                                                                    |
+ |        Re-configure J5-IMX565-2Lanes-No GMSL on FPA-4.A/AGX        |
+ |                            Configure J6                            |
+ |                            Configure J7                            |
+ |                            Configure J8                            |
+ |                   Save and reboot to reconfigure                   |
+ |                  Save and exit without rebooting                   |
+ |                        Discard all changes                         |
+ |                                Exit                                |
+ |                                                                    |
+ |                                                                    |
+ |                                                                    |
+  ====================================================================
+```
+
+Multiple image sensor packages can be installed simultaneously to use different image sensors. If multiple sensors are used at the same time, a device tree overlay must be applied for each sensor. That includes the case where the sensors of the same type will be used on multiple ports. The `jetson-config-camera` tool will list device tree overlays for all installed image sensor packages. Navigating between pages of all available overlays is possible by using `LEFT` and `RIGHT` arrow keys.
+
+The exmple below shows case where two of camera connectors are configured.
+
+```
+  =================== Jetson Config Camera v2.0.0 ====================
+ |                                                                    |
+ |                                                                    |
+ |             Configure camera connector on FPA-4.A/AGX              |
+ |                                                                    |
+ |        Re-configure J5-IMX565-2Lanes-No GMSL on FPA-4.A/AGX        |
+ |                            Configure J6                            |
+ |         Re-configure J7-IMX662-4Lanes-GMSL on FPA-4.A/AGX          |
+ |                            Configure J8                            |
+ |                   Save and reboot to reconfigure                   |
+ |                  Save and exit without rebooting                   |
+ |                        Discard all changes                         |
+ |                                Exit                                |
+ |                                                                    |
+ |                                                                    |
+ |                                                                    |
+  ====================================================================
+```
+
+It is sufficient to reboot the system once that all connectors are configured.
+
+After reboot, check with `dmesg` command if the driver is loaded properly.
+For example, for the Sony IMX662 on J6 connector:
+
+  ```
+    dmesg | grep "Detected imx662 sensor"
+  ```
+  The output message should be similar to the message shown below:
+  ```
+    [    7.788918] imx662 13-001a: Detected imx662 sensor
+  ```
+
+
+&nbsp;
+# 2. Technology Specific Procedures
+
+## 2.1 GMSL Technology
+The Gigabit Multimedia Serial link (GMSL) requires additional devices for properly capturing stream data from image sensors. The devices that are added to the FSM Ecosystem are Framos Functional Adapters (FFA) with serializer and deserializer.
+
+The following Nvidia Jetson platforms are supported with GMSL-mode3 (speed grade 12 Gbps):
+  - Jetson AGX Orin
+  - Jetson Orin Nano
+  - Jetson Orin NX
+
+**Note**: GMSL-mode3 (speed grade 12 Gbps) is based on evaluation samples and is intended for evaluation purpose with special care. It is possible that it may not work properly and might not be stable under all conditions.
+
+Two steps are required to enable the GMSL:
+
+### 2.1.1 Hardware Connection
+Connect the FSM to the appropriate FSA module, the FSA to the FFA-GMSL-Ser. After that, connect the FFA-GMSL-Ser to the FFA-GMSL-Des with coaxial cable with the FAKRA connectors. Finally, connect the assembly to the Jetson platform.
+The following figure represents the complete assembly.
+```
+ =======     =======     ================     ================     =======
+ | FSM | <-> | FSA | <-> | FFA-GMSL-Ser | <-> | FFA-GMSL-Des | <-> | FPA |
+ =======     =======     ================     ================     =======
+```
+
+### 2.1.2 Software Configuration
+The device tree overlay is used for enabling the GMSL technology, and it must be applied before using the image sensor. The device tree overlay files are automatically installed to `/boot/framos/dtbo` directory with image sensor driver package, and can be installed using the `jetson-config-camera` tool as described in [Installation on Target System](#14-installation-on-target-system).
+
+ Image sensor combination with GMSL mode can be selected from the last menu in `jetson-config-camera` tool as shown in the figure below.
+
+```
+ =================== Jetson Config Camera v2.0.0 ====================
+ |                                                                    |
+ |                                                                    |
+ |     Configure GMSL for 2 lanes on IMX565 on J5 on FPA-4.A/AGX:     |
+ |                                                                    |
+ |                              No GMSL                               |
+ |                                GMSL                                |
+ |                                                                    |
+ |                                Back                                |
+ |                                                                    |
+ |                                                                    |
+ |                                                                    |
+  ====================================================================
+```
+
+## 2.2 LVDS/SLVS Technology
+This chapter describes possibilities and procedures that must be followed to get the stream from the LVDS/SLVS interface sensors. Working with LVDS/SLVS sensors on Nvidia Jetson platforms reveals the problem of interface incompatibility. Solution to the problem is converting the interfaces which is realized with Lattice IP LVDS/SLVS to MIPI CSI-2 bridge on the CrossLink FPGA.
+
+
+### 2.2.1 CrossLink Configuration
+- **Note**: Use the firmware from the package itself, not from an earlier or later version of the package. The drivers and firmware are only compatible if they come from the same version of the package!
+
+Firmwares are grouped per supported LVDS/SLVS channel configuration and pixel format. Inside that group are firmwares with specified data rate output. All supported LVDS/SLVS channel configurations on specific pixel format and supported output data rate, for every supported image sensor, are listed in the table below.
+
+| Image Sensor Module  |Converted LVDS/SLVS to MIPI CSI-2 channels|Pixel format | Supported data rate |
+|----------------------|------------------------------------------|-------------|---------------------|
+|FSM-IMX264            |4 LVDS/SLVS to 4 MIPI CSI-2               |RAW12        |594                  |
+|FSM-IMX304            |8 LVDS/SLVS to 4 MIPI CSI-2               |RAW12        |594                  |
+|FSM-IMX530            |8 LVDS/SLVS to 4 MIPI CSI-2               |RAW10, RAW12 |594                  |
+|FSM-IMX990            |4 LVDS/SLVS to 4 MIPI CSI-2               |RAW10, RAW12 |594                  |
+
+For example, if working with FSM-IMX264 only one firmware is supported and that is lvds2mipi_4rx_4tx_RAW12_594_fw*.
+
+The CrossLink must be configured in order to start the stream. There are few options on how to configure CrossLink, one being volatile configuration where the firmware is stored on Crosslinks SRAM, the other being non-volatile where the configuration is stored on flash memory on the FSA board.
+
+The I2C bus CrossLink configuration is a convenient way for developing process, and it fits the need of quickly testing different options available by sensor. If one firmware fulfills all application requests, programming on board Flash memory is recommended. Procedure for every possibility is explained next, working with FSM-IMX264.
+
+#### 2.2.1.1 SRAM Configuration via I2C Bus(FPA-4.A/AGX only)
+Configuration of CrossLink SRAM over I2C bus (if step 2 is done, skip to step 5):
+1. Power-off the Jetson.
+
+2. On FSA module put the pins 1 & 3 on DIP switch to ON position, and pins 2 & 4 to OFF position.
+
+3. Connect the FSM->FSA->CAB->FPA.
+
+4. Power-on the Jetson.
+
+5. Flash the firmware over I2C bus using the user space application with appropriate parameters.
+
+Parameters needed to run the application:
+- 1st - CrossLink I2C bus ID
+- 2nd - gpio chip full name (eg. gpiohip2)
+- 3rd - CRESET_B, CrossLink reset GPIO (CAM1_PWDN signal on Jetson Camera Connector)
+- 4th - Algorithm or Data file name location
+
+To see which I2C buses are available, run the following command:
+```
+i2cdetect -l
+```
+Output should resemble the one below:
+```
+i2c-0   i2c             3160000.i2c                             I2C adapter
+                                 .
+                                 .
+                                 .
+i2c-9   i2c             i2c-2-mux (chan_id 0)                   I2C adapter
+i2c-10  i2c             i2c-2-mux (chan_id 1)                   I2C adapter
+i2c-11  i2c             i2c-2-mux (chan_id 2)                   I2C adapter
+i2c-12  i2c             i2c-2-mux (chan_id 3)                   I2C adapter
+i2c-13  i2c             i2c-2-mux (chan_id 4)                   I2C adapter
+i2c-14  i2c             i2c-2-mux (chan_id 5)                   I2C adapter
+i2c-15  i2c             i2c-2-mux (chan_id 6)                   I2C adapter
+i2c-16  i2c             i2c-2-mux (chan_id 7)                   I2C adapter
+```
+
+Every camera connector on the FPA is on seperate i2c bus, as listed in table below.
+
+| Camera connector on FPA | I2C bus ID     |
+|-------------------------|----------------|
+|J5                       |9               |
+|J6                       |11              |
+|J7                       |13              |
+|J8                       |15              |
+
+To find out which CRESET_B GPIO number and gpio chip to use, run the following command from the gpiod library:
+```
+gpioinfo
+```
+
+Output similar to the below one should be visible:
+```
+.
+.
+.
+gpiochip2 - 8 lines:
+        line   0: "J5-tca6408_20_i2c0_pw_en" "tca6408_20_i2c0_pw_en-hog" output active-high [used]
+        line   1: "J5-tca6408_20_i2c0_cresetb" unused input active-high
+        line   2: "J5-tca6408_20_i2c0_cam_rst" "tca6408_20_i2c0_cam_rst-hog" output active-high [used]
+        line   3: "J5-tca6408_20_i2c0_xmaster" "tca6408_20_i2c0_xmaster-hog" output active-high [used]
+        ...
+gpiochip3 - 8 lines:
+        line   0: "J6-tca6408_20_i2c2_pw_en" "tca6408_20_i2c2_pw_en-hog" output active-high [used]
+        line   1: "J6-tca6408_20_i2c2_cresetb" unused input active-high
+        line   2: "J6-tca6408_20_i2c2_cam_rst" "tca6408_20_i2c2_cam_rst-hog" output active-high [used]
+        line   3: "J6-tca6408_20_i2c2_xmaster" "tca6408_20_i2c2_xmaster-hog" output active-high [used]
+        ...
+.
+.
+.
+```
+
+CRESET_B GPIO number is line number in the gpioinfo output.
+Example: If sensor is connected to the J5 camera connector of the FPA-4.A/AGX, look for 'line   1: "J5-tca6408_20_i2c0_cresetb"'. CRESET_B GPIO number is 1 and I2C bus number is 9 (i2c0 is the channel 0 of the I2C mux, which is on I2C bus 9, see table above).
+An example command for the image sensor connected to the J6 would be:
+
+```
+crosslink_configurator 11 gpiochip3 1 /opt/framos/imx264-driver/firmware/lvds2mipi_4rx_4tx_RAW12/lvds2mipi_4rx_4tx_RAW12_594_fw_v{FW_VERSION}
+```
+
+#### 2.2.1.2 SRAM Configuration via I2C Bus(FPA-4.A/TXA only)
+Configuration of CrossLink SRAM over I2C bus (if step 2 is done, skip to step 5):
+1. Power-off the Jetson.
+
+2. On FSA module put the pins 1 & 3 on DIP switch to ON position, and pins 2 & 4 to OFF position.
+
+3. Connect the FSM->FSA->CAB->FPA.
+
+4. Power-on the Jetson.
+
+5. Flash the firmware over I2C bus using the user space application with appropriate parameters.
+
+Parameters needed to run the application:
+- 1st - CrossLink I2C bus ID
+- 2nd - gpio chip full name (eg. gpiohip2)
+- 3rd - CRESET_B, CrossLink reset GPIO (CAM1_PWDN signal on Jetson Camera Connector)
+- 4th - Algorithm or Data file name location
+
+To determine which I2C bus number to use, see previous [chapter](#2211-sram-configuration-via-i2c-busfpa-4aagx-only).
+
+On Jetson AGX Orin:
+
+To find out which CRESET_B GPIO number and gpio chip to use, run the following command from the gpiod library:
+```
+gpioinfo
+```
+
+Output similar to the below one should be visible:
+```
+gpiochip0 - 164 lines:
+        .
+	.
+	.
+	line 136:      "PZ.06"       unused   input  active-high
+        line 137:      "PZ.07"       unused   input  active-high
+        line 138:     "PAC.00"       unused  output  active-high
+        line 139:     "PAC.01"       unused  output  active-high
+        line 140:     "PAC.02"       unused  output  active-high
+        line 141:     "PAC.03"       unused   input  active-high
+.
+.
+.
+```
+
+CRESET_B GPIO is named "PAC.00", therefore its GPIO pin is line 138 of the gpiochip0.
+
+An example command for the image sensor connected to the camera connector J5 then would be:
+
+```
+crosslink_configurator 9 gpiochip0 138 /opt/framos/imx264-driver/firmware/lvds2mipi_4rx_4tx_RAW12/lvds2mipi_4rx_4tx_RAW12_594_fw_v{FW_VERSION}
+```
+- **Note**: DIP pins 1 & 2 must be set opposite and pins 3 & 4 must be set opposite!
+
+
+#### 2.2.1.3 SRAM Configuration via SPI
+Configuration of CrossLink SRAM over SPI (if step 2 is done, skip to step 5):
+1. Power-off the Jetson.
+2. On FSA module put the pins 2 & 4 on DIP switch to ON position, and pins 1 & 3 to OFF position.
+3. Connect the FSM->FSA->CAB->FPA.
+4. Connect the Lattice programmer (HW-USBN-2B) to 8-pin header connector on the FSA board (check the header pinout in Hardware functionality description/FSA-FTxx/A-00G chapter).
+5. Program the bitstream to CrossLink over Lattice Diamond Programmer with SSPI SRAM Programming Access mode .
+
+ - **Note**: DIP pins 1 & 2 must be set opposite and pins 3 & 4 must be set opposite!
+
+
+#### 2.2.1.4 Flash Programming via SPI (Permanent)
+This chapter explains how to flash the bitstream configuration to on board Flash memory. After power-on, the CrossLink will boot with the current configuration stored in Flash memory (DIP pins 2 & 4 must be in ON position, to boot from Flash).
+Flash programming over SPI (if step 2 is done, skip to step 5):
+1. Power-off the Jetson.
+2. On FSA module put the pins 2 & 4 on DIP switch to ON position, and pins 1 & 3 to OFF position.
+3. Connect the FSM->FSA->CAB->FPA.
+4. Connect the Lattice programmer (HW-USBN-2B) to 8-pin header connector on the FSA board (check the header pinout in Hardware functionality description/FSA-FTxx/A-00G chapter).
+5. Program the bitstream to Flash memory over Lattice Diamond Programmer with SPI Flash Programming Access mode.
+
+ - **Note**: DIP pins 1 & 2 must be set opposite and pins 3 & 4 must be set opposite!
+ - **Note**: When booting from flash memory, programmer must be disconnected or the CrossLink may not boot.
+
+To start the stream, there is prerequisite to configure CrossLink with the right firmware. The current configuration has its limits, the first one and the most obvious to the user is that dynamical adjustment to different pixel formats and data rates isn't available. User must reconfigure CrossLink (as explained above) when changing the pixel format and data rate, available through Image sensor driver.
+
+- **Note**: - When using Main platform device tree with LVDS/SLVS sensors, driver is probed even if sensor is not physically connected. Then, on stream, care must be taken to choose device which is physically connected.
+- **Note**: - In order to change the pixel format, this procedure must be repeated.
+- **Note**: - Multistream is also supported.
+
+
+### 2.2.2 Configured firmware on CrossLink (AGX Orin only)
+
+Validation of configured firmware on CrossLink is implemented because IP core is statically adjust to one image frame property. For user to validate if the right firmware configuration is configured, there is "Check Firmware Compatibility" control. Validation is performed within the start of stream process, but the user have the ability to check the configuration on "Check" property. Control will return "OK" or "Error" property depending on configuration.
+
+
+### 2.2.3 Slave mode triggering and synchronization (LVDS/SLVS sensors) (AGX Orin only)
+LVDS/SLVS image sensors can be set to work in master or slave mode. Master mode is set by default, but there is a possibility to control driving image sensor through specific CrossLink registers in slave mode. When slave mode is enabled, CrossLink will generate slave signals (XHS, XVS or XTRIG) according to values in registers. For that purpose, the Timing Generator module was developed inside firmware design.
+
+Also, there is a possibility to synchronize slave signals (XHS, XVS or XTRIG) to external input synchronization signal generated by an external source or some other image sensor.
+
+There are a few controls that must be considered when setting the image sensor in slave mode:
+- **Exposure**
+- **Frame Rate**
+- **Operation Mode**
+- **Global Shutter Mode**
+- **Timing Generator Mode**
+- **Expanded exposure**
+- **Delay frame**
+
+More details about Timing Generator modes and registers can be found in the Timing Generator User Guide.
+
+### 2.2.4 Using CrossLink with GMSL (AGX Orin only)
+The LVDS/SLVS image sensor can be used in conjunction with GMSL hardware. In that case, connect the hardware as depicted below.
+
+```
+ =======     =======     ================     ================     =======
+ | FSM | <-> | FSA | <-> | FFA-GMSL-Ser | <-> | FFA-GMSL-Des | <-> | FPA |
+ =======     =======     ================     ================     =======
+```
+
+With GMSL hardware, CRESET_B GPIO number is different. When multiple GMSL bundles are connected, every CRESET_B GPIO has different GPIO number.
+To find out which CRESET_B GPIO number to use, run the following command:
+```
+gpioinfo
+```
+
+Output similar to below one should be visible:
+```
+.
+.
+.
+gpiochip2 - 8 lines:
+        line   0:      unnamed       unused   input  active-high
+        line   1:      unnamed       unused   input  active-high
+        line   2: "J5-tca6408_21_i2c0_cresetb" unused input active-high
+        line   3:      unnamed       unused   input  active-high
+        line   4:      unnamed       unused   input  active-high
+	...
+.
+.
+.
+```
+
+CRESET_B GPIO number is line number in the gpioinfo output.
+Example: If sensor is connected to the J5 camera connector of the FPA, look for 'line   2: "J5-tca6408_21_i2c0_cresetb"' in the gpioinfo output. CRESET_B GPIO number is 2 and I2C bus number is 9 (i2c0 is the channel 0 of the I2C mux, which is on I2C bus 9, see table in chapter [SRAM Configuration via I2C Bus(FPA-4.A/AGX only)](#2211-sram-configuration-via-i2c-busfpa-4aagx-only)).
+
+An example command would then be:
+
+```
+crosslink_configurator 9 gpiochip2 2 /opt/framos/imx264-driver/firmware/lvds2mipi_4rx_4tx_RAW12/lvds2mipi_4rx_4tx_RAW12_594_fw_v{FW_VERSION}
+```
+
+ - **Note**: When using GMSL, make sure to look for tca6408_21 and not tca6408_20 while analyzing line names in gpioinfo output.
+
+## 2.3 EVS Technology (AGX Orin only)
+Event-based Vision Sensor (EVS) is an image sensor which captures only changes in light intensity for each pixel separately. It transmits MIPI CSI-2 frames with variable line length. FSA module FSA-FT27/A-001 with Crosslink-NX FPGA converts a variable frame to a fixed frame size, which Jetson platforms can capture.
+
+
+### 2.3.1 Crosslink-NX
+
+The Crosslink-NX receives MIPI CSI-2 frames with a variable size and converts them to MIPI CSI-2 frames with a fixed size. The transmitted frame size is not the same as the resolution of the image sensor. The transmitted frame size is a size equal to the internal Crosslink-NX buffer. When the buffer gets filled with events, it is transmitted, therefore minimal latency is included here.
+
+| Width  | Height | Number of CSI-2 lanes | Data rate | Size of buffer (bytes) |
+|--------|--------|-----------------------|-----------|------------------------|
+| 1024   | 64     | 4                     | 1500      | 65536                  |
+
+
+### 2.3.2 Streaming with EVS sensor
+
+Set cores usage and power mode according to the complexity of the application. For example, set the power mode of Nvidia Jetson AGX Orin to "MAXN".
+
+- **Note**: Multistream is also supported.
+
+### 2.3.3 FSM EEPROM
+
+FSM module EEPROM is used for storing the serial number of the EVS image sensor. This can be used in conjunction with OpenEB applications to distinguish different image sensors.
+
+EEPROM content of the FSM module EEPROM can be checked with:
+```
+sudo i2cdump -y 9 0x56
+```
+
+## 2.4 ToF Technology (AGX Orin only)
+Time of Flight (ToF) technology enables 3D images. In addition to the 2D sensor which provides imaging in X and Y directions, the ToF image sensor gives Z direction information. Framos ToF kit consists of the following parts: sensor module (FSM-IMX570D), module accessories (FMA-IB-4.V-940/60), sensor adapter (FSA-FT28/A-001), and functional adapter (FFA-A-PWR-001).
+
+ToF kit provides raw image sensor data or processed depth data. Depth processed data can be visualized (Depth, Point Cloud) with the Framos example application (refer to FSM_Software_UserGuide). Image data formats are defined in image sensor and depth processor documentation.
+
+### 2.4.1 FSA FW update
+Update the FSA firmware with:
+```
+sudo machxo2_configurator_erase_program_verify [i2c bus] f_con_13_FW_VERSION_erase_program_verify
+```
+Example for FW update when ToF kit is connected to i2c bus 9:
+```
+sudo machxo2_configurator_erase_program_verify 9 f_con_13_v1_0_0_0_erase_program_verify
+```
+
+- **Note**: FSA FW update is needed only when the sensor driver version doesn't match the FSA FW version. If this is the case, the driver will report the following debug message: "RECONFIGURE FIRMWARE with the latest version - FW_VERSION!".
+
+&nbsp;
+# 3. Advanced Driver Functionality
+This chapter describes driver advanced functionality that user can exploit.
+
+
+## 3.1 Synchronized Streaming
+Drivers are supporting configuring image sensors in master or slave operation mode. As most of the sensors support outputting triggering signals when in master mode, synchronization without external hardware is also available. To be able for master sensor to trigger slave sensors, triggering signals must be interconnected on FPA module over SW1 DIP switch (refer to FSM_Hardware_UserGuide document).
+
+
+Main settings in driver are Streaming mode, Operation mode and Synchronizing function (if sensor supports it).
+
+Streaming mode defines stream, that could be:
+1. Standalone
+    - Is a basic stream, where no additional checks are performed. User must be careful with the settings of the image sensor regarding outputting the trigger signals.
+    - It is recommended that Standalone stream is run with SW1 on FPA module configured as all pins in OFF state.
+2. Sync mode
+    - Is stream mode intended for synchronize stream and additional checks are performed to unable the user to set two sensors as trigger driving sensors.
+    - The one and only one sensor must be put as master, and others as slave. This is not the rule on sensors with Synchronizing function, they could be all masters but one and only one could be configured as master with Internal synchronizing function.
+3. Ex HW mode
+    - Is stream mode intended for synchronize stream and additional checks are performed to unable the user to set sensor as trigger driving sensors.
+    - All sensors must be put as slave, as is expected to have external hardware as trigger signals generator
+
+
+All probed sensors MUST be configured with the same streaming mode!
+
+Operation mode is configuring master/slave operation mode on sensor with option of register setting operation mode. Some sensors have only HW capability of selecting operation mode (refer to FSM_Hardware_UserGuide document). HW setting and SW setting must be the same, or the sensor may not work properly.
+1. Master
+    - If sensor is put to master mode and is in Sync Streaming mode it will output triggering signals
+2. Slave
+    - If sensor is put to slave mode it expects to be triggered
+
+
+Synchronizing function is a feature of a master operation mode
+1. External sync
+    - Feature of a sensor where sensor is in master mode, but can be synchronized with the signal on XVS trigger pin
+    - If put as external, sensor isn't outputting triggering signals
+2. Internal sync
+    - Feature of a sensor where sensor is in master mode but it outputs triggering signals, so the other sensor could be synchronized or triggered
+    - Triggering pins are outputted in Standalone streaming mode too!
+
+
+- **Note**: In slave mode, only synchronous stream is supported.
+
+
+# 4. Appendix
+
+## 4.1 Uninstallation
+
+### 4.1.1 Uninstall specific Sensor Driver Package
+
+For example, for IMX662:
+
+1. Uninstall the image sensor driver package
+
+   ```
+   sudo apt remove framos-imx662-driver
+   ```
+
+2. Reboot the system
+
+## 4.2 Configuration of Image Sensors (Command line)
+Alternatively, device tree overlays can be applied using the command line version of the `jetson-config-camera` tool. In this version, overlay files are passed as arguments. A general usage example is shown below.
+```
+sudo jetson-config-camera-cli.py <option> [arguments]
+```
+
+To get the list of all available overlays, pass the `list`, `-l` option:
+
+```
+sudo jetson-config-camera-cli.py -l
+```
+
+In the example below, command line version of the tool is used to configure Jetson Orin Nano with IMX662 sensor on the connector CAM0 streaming on 1 lane. The overlay for a FPA device must be specified each time the tool is launched. The exact name of a FPA can be verified with the `-l` option.
+
+```
+sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane".
+```
+
+Multiple sensors can also be configured with the command line version of the tool. In the first example below, Jetson Orin Nano was configured with two IMX662 sensors. The second example shows usage for two different sensors.
+
+```
+ sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane" "Framos IMX662-CAM1-2Lane"
+```
+
+```
+ sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane" "Framos IMX678-CAM1-2Lane"
+```
+
+For a configuration with the GMSL, the GMSL attribute is appended to the name of a configuration.
+```
+ sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane-GMSL" "Framos IMX678-CAM1-2Lane-GMSL"
+```
+
+
+Reboot is required after applying the device tree overlays.
+
+## 4.3 Known Issues
+In this chapter, issues that are known are listed. If the specific issue has a workaround  this also will be described.
+
+### Driver issues
+1. Streaming with slave/master configuration, libArgus stops stream starting from sensor on the connector J5 to J8. If the master is placed on connector before the slave, it will be set to software standby and the slave sensor will lost trigger signals and won't output frames. That will cause argus to crash and reboot will be necessary.
+
+    **Place slave sensors before master on FPA connectors.**
+
+2. Frame rate and Exposure control ranges are updated after start stream. Driver is calculating one-line time reading current Image sensor registers settings. Those registers are modified by driver depending on various Image sensor configuration and set on start stream. After modifying those registers, one-line time is recalculated, and ranges of Frame rate and Exposure controls are updated.
+3. If the driver is supporting different pixel formats on certain resolution, control ranges will be taken from the first mode (first supported pixel resolution) and it could be that before first stream those are not the maximum supported ranges by sensor for that resolution and pixel format. Control ranges will be correctly updated after the start stream.
+
+&nbsp;
+# 5. Revision History
+| Version | Date           | Description                                                      |
+| ------- | -------------- | -----------------------------------------------------------------|
+| 3.5.0   | 2024-08-09     | Changes in Crosslink configuration procedure via I2C |
+| 3.4.0   | 2024-05-29     | Minor changes for L4T36.3; Updated chapters: "Configuration of Image Sensors (Interactive)" & "Configuration of Image Sensors (Command line)" |
+| 3.3.0   | 2023-12-22     | Added Crosslink configuration for FPA-4.A/AGX |
+| 3.2.0   | 2023-09-15     | Added Orin Nano & Orin NX platform.    |
+| 3.1.1   | 2023-03-29     | Minor cosmetic changes.    |
+| 3.1.0   | 2023-03-15     | Added chapter "Using CrossLink with GMSL". Minor improvements.    |
+| 3.0.0   | 2022-12-01     | Added ISP known issues. Added enumeration of chapters. Minor improvements.|
+| 2.4.0   | 2022-10-24     | Added ToF technology chapter "FSA FW update".                    |
+| 2.3.0   | 2022-08-03     | Added chapter "Working with the ToF technology". Added chapter "Working with the EVS technology".|
+| 2.2.10  | 2022-04-22     | Added chapter "Working with the GMSL SerDes technology".          |
+| 2.1.0   | 2021-11-05     | Added chapter "Configuration of image sensors on Target system". Updated chapter "First time mounting/Replacing ISB on Target board". Removed chapter  "Installation  and configuration of multiple image sensor packages on Target system".                                         |
+| 2.0.1   | 2021-05-13     | Minor improvements.                                               |
+| 2.0.0   | 2021-04-16     | Initial release for .deb packages.                                |
