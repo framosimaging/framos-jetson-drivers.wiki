@@ -1,15 +1,14 @@
-<font size = "5"> Version Info </font> <br>
-Version: 3.5.0
-
 # Table of Contents
-- [Table of Contents](#table-of-contents)
 - [1. Getting Started](#1-getting-started)
 	- [1.1 Prerequisites](#11-prerequisites)
 		- [1.1.1 Platform Preparations](#111-platform-preparations)
 		- [1.1.2 Mounting and Exchanging FSM on Target Board](#112-mounting-and-exchanging-fsm-on-target-board)
-	- [1.2 Installation on Target System](#12-installation-on-target-system)
-		- [1.2.1 Installation of Packages](#121-installation-of-packages)
-		- [1.2.2 Configuration of Image Sensors (Interactive)](#122-configuration-of-image-sensors-interactive)
+	- [1.2 Compile and Installation](#12-compile-and-installation)
+		- [1.2.1 Compile and installation on target system(Jetson platform)](#121-compile-and-installation-on-target-systemjetson-platform)
+		- [1.2.2 Cross-Compile on host system(Ubuntu 22.04)](#122-cross-compile-on-host-systemubuntu-2204)
+	- [1.3 Configuration of Image Sensors on the Jetson platform(Target System)](#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
+	    - [1.3.1 Interactive version](#131-interactive-version)
+	    - [1.3.2 Command line version](#132-command-line-version)
 - [2. Technology Specific Procedures](#2-technology-specific-procedures)
 	- [2.1 GMSL Technology](#21-gmsl-technology)
 		- [2.1.1 Hardware Connection](#211-hardware-connection)
@@ -27,17 +26,11 @@ Version: 3.5.0
 		- [2.3.1 Crosslink-NX](#231-crosslink-nx)
 		- [2.3.2 Streaming with EVS sensor](#232-streaming-with-evs-sensor)
 		- [2.3.3 FSM EEPROM](#233-fsm-eeprom)
-	- [2.4 ToF Technology (AGX Orin only)](#24-tof-technology-agx-orin-only)
-		- [2.4.1 FSA FW update](#241-fsa-fw-update)
 - [3. Advanced Driver Functionality](#3-advanced-driver-functionality)
 	- [3.1 Synchronized Streaming](#31-synchronized-streaming)
 - [4. Appendix](#4-appendix)
-	- [4.1 Uninstallation](#41-uninstallation)
-		- [4.1.1 Uninstall specific Sensor Driver Package](#411-uninstall-specific-sensor-driver-package)
-	- [4.2 Configuration of Image Sensors (Command line)](#42-configuration-of-image-sensors-command-line)
-	- [4.3 Known Issues](#43-known-issues)
+	- [4.1 Known Issues](#41-known-issues)
 		- [Driver issues](#driver-issues)
-- [5. Revision History](#5-revision-history)
 
 
 &nbsp;
@@ -45,7 +38,7 @@ Version: 3.5.0
 
 Getting started with [FRAMOS Sensor Module Ecosystem](https://www.framos.com/en/fsm-startup).
 
-This document contains driver-binary installation instructions for FRAMOS Sensor Module Ecosystem on Nvidia Jetson platforms.
+This document contains driver installation instructions for FRAMOS Sensor Module Ecosystem on Nvidia Jetson platforms.
 
 
 ## 1.1 Prerequisites
@@ -54,11 +47,6 @@ This document contains driver-binary installation instructions for FRAMOS Sensor
   - Jetson AGX Orin
   - Jetson Orin Nano
   - Jetson Orin NX
-- Nvidia Jetson platform flashed with Nvidia JetPack 6.0 (L4T 36.3)
-  - It can be downloaded from [SDK Manager](https://developer.nvidia.com/embedded/downloads#?search=SDK) with its [SDK Manager Download Instructions](https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html). Log in required.
-  - To install JetPack on your host machine, please follow these instructions [SDK Manager Install Instructions](https://docs.nvidia.com/sdk-manager/install-with-sdkm-jetson/index.html).
-  - **Note**: When flash process finishes and system boots up, you will be asked to create a user with other settings as well. Username and password will be needed for transferring files from host to target.
-- Nvidia Jetson platform (Target System) connected to Internet
 
 ### 1.1.1 Platform Preparations
 
@@ -80,28 +68,152 @@ Procedure:
 
 3. Replug DC power and power on the Target.
 
-## 1.2 Installation on Target System
+## 1.2 Compile and Installation
+Compile and install can be used with two methods:
+* Compile and installation on target system(Jetson platform)
+* Cross-Compile on host system(Ubuntu 22.04)
 
-### 1.2.1 Installation of Packages
-
-1. Download image sensor driver package on the Target System.
-
-   - Download `framos-imx662-driver_*_arm64.deb`, for example, Sony IMX662
-
-2. Install the image sensor driver package on the system, for example, Sony IMX662
-
-   ```
-   cd ~/Downloads
-   sudo apt install ./framos-imx662-driver_*_arm64.deb
-   ```
-
-3. Reboot the system
+The user chooses which of the two methods he wants to use.
 
 
-### 1.2.2 Configuration of Image Sensors (Interactive)
-The device tree overlay is used for configuration of Jetson platforms, and it must be applied before using the image sensor. The device tree overlay file defines FPA, sensor, connector on which the sensor will be used and number of CSI lanes. The overlay files are automatically installed to the `/boot/framos/dtbo` directory with the image sensor driver package. The overlays can be applied with the `jetson-config-camera` tool, which is available in two versions: interactive and command line. Both versions are located in the  `/usr/bin` directory. For more details about command line version, see [Appendix](#42-configuration-of-image-sensors-command-line).
+### 1.2.1 Compile and installation on target system(Jetson platform)
 
-The interactive version of the `jetson-config-camera` tool can be started with the following command:
+Prerequisites:
+- Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 6.0 (L4T 36.3)
+- Nvidia Jetson platform (Target System) connected to Internet
+- Install packages required for building:
+    ```
+    sudo apt install flex bison libssl-dev
+    ```
+
+1. Clone the Framos git repository to the Home directory on the Jetson platform:
+    ```
+    cd ~
+    
+    git clone https://github.com/framosgmbh/framos-jetson-drivers.git
+    ```
+
+2. Compile kernel modules(nvidia-oot) and device tree overlays
+    ```
+    cd ~/framos-jetson-drivers/build
+    
+    source target_build.sh
+    build_all
+    ```
+3. Install kernel modules(nvidia-oot) and device tree overlays
+    ```
+    install_all
+    ```
+    NOTE: After installation, nvidia-oot kernel modules are installed in */lib/modules/5.15.136-tegra/updates/...* and device tree overlays in */boot/framos/dtbo/...*
+
+4. Copy scripts for configuration of Image Sensors to /usr/bin/ :
+    ```
+    sudo cp ~/framos-jetson-drivers/tools/jetson-config-camera*.py /usr/bin/.
+    ```
+5. Copy scripts for CrossLink configuration to /usr/bin/ :
+    ```
+    sudo cp ~/framos-jetson-drivers/tools/crosslink_configurator /usr/bin/.
+    ```
+6. Copy firmware for CrossLink to /opt/framos/ :
+    ```
+    sudo mkdir /opt/framos
+    sudo cp -r ~/framos-jetson-drivers/firmware /opt/framos/.
+    ```
+7. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosgmbh/framos-jetson-drivers/wiki/Configuration-of-Image-Sensors-on-the-Jetson-platform-(Target-System))
+
+### 1.2.2 Cross-Compile on host system(Ubuntu 22.04)
+
+Prerequisites:
+- Installed Ubuntu 22.04 OS on Host System.
+- Installed Nvidia JetPack 6.0 - It can be downloaded from [SDK Manager](https://developer.nvidia.com/embedded/downloads#?search=SDK) with its [SDK Manager Download Instructions](https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html). Log in required.
+- Downloaded Kernel Source L4T 36.3 - refer to [Kernel Customization](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/SD/Kernel/KernelCustomization.html) chapter in Nvidia Jetson Development Guide. It is recommended to follow the instructions in the [Obtaining the kernel Sources with Git](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/SD/Kernel/KernelCustomization.html#obtaining-the-kernel-sources) section. Checkout every git repository to initial commit of L4T r36.3 (tag: jetson_36.3).
+    ```
+    cd <install-path>/Linux_for_Tegra/source
+    ./source_sync.sh -k -t jetson_36.3
+    ```  
+- Downloaded & Extracted Toolchain - refer to the [Jetson Linux Toolchain](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/AT/JetsonLinuxToolchain.html) chapter in the Nvidia Jetson Development Guide. [Bootlin Toolchain GCC 11.3 Direct Download link](https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/toolchain/aarch64--glibc--stable-2022.08-1.tar.bz2)
+
+- Run a script from Nvidia that installs the packages required for flashing:
+    ```
+    sudo <install-path>/Linux_for_Tegra/tools/l4t_flash_prerequisites.sh
+    ```
+- Install packages required for building:
+    ```
+    sudo apt install flex bison libssl-dev
+    ```  
+
+1. Export full path of *Linux_for_tegra*, *Linux_for_Tegra source* and *toolchain* directories:
+    ```
+    export L4T_DIR=<install-path>/Linux_for_Tegra
+    export L4T_SOURCE=<install-path>/Linux_for_Tegra/source
+    export TOOLCHAIN_DIR=<install-path>/<toolchain>
+    ```
+2. Clone the Framos git repository to the Home directory on the host system:
+    ```
+    cd ~
+    
+    git clone https://github.com/framosgmbh/framos-jetson-drivers.git
+    ```
+3. Copy & replace Nvidia clean L4T source files & folders with Framos modified files & folders from github
+    ```
+    cp -r ~/framos-jetson-drivers/source/hardware $L4T_SOURCE/.
+    cp -r ~/framos-jetson-drivers/source/nvidia-oot $L4T_SOURCE/.
+    ```
+4. Copy script for building to $L4T_DIR path:
+    ```
+    cp ~/framos-jetson-drivers/build/cross-compile_build.sh $L4T_DIR
+    ```
+5. Cross-compile kernel image, kernel modules(nvidia-oot) and device tree overlays
+    ```
+    cd $L4T_DIR
+
+    source cross-compile_build.sh
+    build_all
+    ```
+6. Install kernel image, kernel modules(nvidia-oot) and device tree overlays to the $L4T_DIR/rootfs
+    ```
+    install_all
+    ```
+7. Copy scripts for configuration of Image Sensors to $L4T_DIR/rootfs/usr/bin/ :
+    ```
+    sudo cp ~/framos-jetson-drivers/tools/jetson-config-camera*.py $L4T_DIR/rootfs/usr/bin/.
+    ```
+8. Copy scripts for CrossLink configuration to $L4T_DIR/rootfs/usr/bin/ :
+    ```
+    sudo cp ~/framos-jetson-drivers/tools/crosslink_configurator $L4T_DIR/rootfs/usr/bin/.
+    ```
+9. Copy firmware for CrossLink to $L4T_DIR/rootfs/opt/framos/ :
+    ```
+    sudo mkdir $L4T_DIR/rootfs/opt/framos
+    sudo cp -r ~/framos-jetson-drivers/firmware $L4T_DIR/rootfs/opt/framos/.
+    ```
+10. Flash Jetson platform (Target System)
+   - for AGX Orin Developer Kit
+        ```
+        cd $L4T_DIR
+        
+        sudo ./flash.sh jetson-agx-orin-devkit internal
+        ```
+    - for Orin Nano Developer Kit (**with microSD card**)
+        ```
+        cd $L4T_DIR
+        
+        sudo ./flash.sh jetson-orin-nano-devkit internal
+        ```
+    - for Orin Nano Developer Kit or Orin NX SOM with Orin Nano carrier board(**with NVME**)
+        ```
+        cd $L4T_DIR
+        
+        sudo ./flash.sh jetson-orin-nano-devkit-nvme internal
+        ```
+11. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosgmbh/framos-jetson-drivers/wiki/Configuration-of-Image-Sensors-on-the-Jetson-platform-(Target-System))
+
+## 1.3 Configuration of Image Sensors on the Jetson platform(Target System)
+The device tree overlay is used for configuration of Jetson platforms, and it must be applied before using the image sensor. The device tree overlay file defines FPA, sensor, connector on which the sensor will be used and number of CSI lanes. The overlay files are automatically installed to the `/boot/framos/dtbo` directory with the image sensor driver package. The overlays can be applied with the `jetson-config-camera` tool, which is available in two versions: interactive and command line. Both versions are located in the  `/usr/bin` directory.
+
+### 1.3.1 Interactive version
+
+The interactive version of the `jetson-config-camera` tool on the Jetson platforms can be started with the following command:
 
 ```
 sudo jetson-config-camera.py
@@ -139,7 +251,7 @@ For Jetson Orin Nano & Jetson Orin NX:
   ====================================================================
 ```
 
-Available options in the example windows above represent FRAMOS Processor Adaptor, and they are platform specific. Available options in the example windows below represent camera (sensor) connectors, and they are platform specific. On Jetson AGX Orin there are four connectors on the FPA named `J5-J8`.
+Available options in the example windows above represent FRAMOS Processor Adaptor, and they are platform specific. Available options in the example windows below represent camera (sensor) connectors, and they are platform specific. On Jetson AGX Orin there are four connectors on the FPA named `J5-J8`. 
 Jetson Orin Nano & Jetson Orin NX have two camera connectors:  `CAM0` and `CAM1`. After selecting the correct FPA and a connector, for example the `J5` on the Jetson AGX Orin, a sensor, number of lanes and GMSL configuration must be selected in following steps.
 
 ```
@@ -200,7 +312,7 @@ Jetson Orin Nano & Jetson Orin NX have two camera connectors:  `CAM0` and `CAM1`
 ```
 
 
-```
+```  
   =================== Jetson Config Camera v2.0.0 ====================
  |                                                                    |
  |                                                                    |
@@ -216,7 +328,7 @@ Jetson Orin Nano & Jetson Orin NX have two camera connectors:  `CAM0` and `CAM1`
   ====================================================================
 ```
 
-System reboot is required after applying a device tree overlay. Selecting option `Save and reboot to reconfigure` will reboot the system automatically.
+System reboot is required after applying a device tree overlay. Selecting option `Save and reboot to reconfigure` will reboot the system automatically. 
 
 ```
   =================== Jetson Config Camera v2.0.0 ====================
@@ -275,6 +387,53 @@ For example, for the Sony IMX662 on J6 connector:
     [    7.788918] imx662 13-001a: Detected imx662 sensor
   ```
 
+### 1.3.2 Command line version
+
+Alternatively, device tree overlays can be applied using the command line version of the `jetson-config-camera` tool. In this version, overlay files are passed as arguments. A general usage example is shown below.
+
+```
+sudo jetson-config-camera-cli.py <option> [arguments]
+```
+
+To get the list of all available overlays, pass the `list`, `-l` option:
+
+```
+sudo jetson-config-camera-cli.py -l
+```
+
+In the example below, command line version of the tool is used to configure Jetson Orin Nano with IMX662 sensor on the connector CAM0 streaming on 1 lane. The overlay for a FPA device must be specified each time the tool is launched. The exact name of a FPA can be verified with the `-l` option.
+
+```
+sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane".
+```
+
+Multiple sensors can also be configured with the command line version of the tool. In the first example below, Jetson Orin Nano was configured with two IMX662 sensors. The second example shows usage for two different sensors.
+
+```
+ sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane" "Framos IMX662-CAM1-2Lane"
+```
+
+```
+ sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane" "Framos IMX678-CAM1-2Lane"
+```
+
+For a configuration with the GMSL, the GMSL attribute is appended to the name of a configuration.
+```
+ sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane-GMSL" "Framos IMX678-CAM1-2Lane-GMSL"
+```
+
+Reboot is required after applying the device tree overlays.
+
+After reboot, check with `dmesg` command if the driver is loaded properly.
+For example, for the Sony IMX662 on J6 connector:
+
+  ```
+    dmesg | grep "Detected imx662 sensor"
+  ```
+  The output message should be similar to the message shown below:
+  ```
+    [    7.788918] imx662 13-001a: Detected imx662 sensor
+  ```
 
 &nbsp;
 # 2. Technology Specific Procedures
@@ -422,7 +581,7 @@ Example: If sensor is connected to the J5 camera connector of the FPA-4.A/AGX, l
 An example command for the image sensor connected to the J6 would be:
 
 ```
-crosslink_configurator 11 gpiochip3 1 /opt/framos/imx264-driver/firmware/lvds2mipi_4rx_4tx_RAW12/lvds2mipi_4rx_4tx_RAW12_594_fw_v{FW_VERSION}
+crosslink_configurator 11 gpiochip3 1 /opt/framos/firmware/lvds2mipi_8rx_4tx_RAW12/lvds2mipi_8rx_4tx_RAW12_594_fw_v{FW_VERSION}
 ```
 
 #### 2.2.1.2 SRAM Configuration via I2C Bus(FPA-4.A/TXA only)
@@ -474,7 +633,7 @@ CRESET_B GPIO is named "PAC.00", therefore its GPIO pin is line 138 of the gpioc
 An example command for the image sensor connected to the camera connector J5 then would be:
 
 ```
-crosslink_configurator 9 gpiochip0 138 /opt/framos/imx264-driver/firmware/lvds2mipi_4rx_4tx_RAW12/lvds2mipi_4rx_4tx_RAW12_594_fw_v{FW_VERSION}
+crosslink_configurator 9 gpiochip0 138 /opt/framos/firmware/lvds2mipi_8rx_4tx_RAW12/lvds2mipi_8rx_4tx_RAW12_594_fw_v{FW_VERSION}
 ```
 - **Note**: DIP pins 1 & 2 must be set opposite and pins 3 & 4 must be set opposite!
 
@@ -568,7 +727,7 @@ Example: If sensor is connected to the J5 camera connector of the FPA, look for 
 An example command would then be:
 
 ```
-crosslink_configurator 9 gpiochip2 2 /opt/framos/imx264-driver/firmware/lvds2mipi_4rx_4tx_RAW12/lvds2mipi_4rx_4tx_RAW12_594_fw_v{FW_VERSION}
+crosslink_configurator 9 gpiochip2 2 /opt/framos/firmware/lvds2mipi_8rx_4tx_RAW12/lvds2mipi_8rx_4tx_RAW12_594_fw_v{FW_VERSION}
 ```
 
  - **Note**: When using GMSL, make sure to look for tca6408_21 and not tca6408_20 while analyzing line names in gpioinfo output.
@@ -600,23 +759,6 @@ EEPROM content of the FSM module EEPROM can be checked with:
 ```
 sudo i2cdump -y 9 0x56
 ```
-
-## 2.4 ToF Technology (AGX Orin only)
-Time of Flight (ToF) technology enables 3D images. In addition to the 2D sensor which provides imaging in X and Y directions, the ToF image sensor gives Z direction information. Framos ToF kit consists of the following parts: sensor module (FSM-IMX570D), module accessories (FMA-IB-4.V-940/60), sensor adapter (FSA-FT28/A-001), and functional adapter (FFA-A-PWR-001).
-
-ToF kit provides raw image sensor data or processed depth data. Depth processed data can be visualized (Depth, Point Cloud) with the Framos example application (refer to FSM_Software_UserGuide). Image data formats are defined in image sensor and depth processor documentation.
-
-### 2.4.1 FSA FW update
-Update the FSA firmware with:
-```
-sudo machxo2_configurator_erase_program_verify [i2c bus] f_con_13_FW_VERSION_erase_program_verify
-```
-Example for FW update when ToF kit is connected to i2c bus 9:
-```
-sudo machxo2_configurator_erase_program_verify 9 f_con_13_v1_0_0_0_erase_program_verify
-```
-
-- **Note**: FSA FW update is needed only when the sensor driver version doesn't match the FSA FW version. If this is the case, the driver will report the following debug message: "RECONFIGURE FIRMWARE with the latest version - FW_VERSION!".
 
 &nbsp;
 # 3. Advanced Driver Functionality
@@ -664,57 +806,7 @@ Synchronizing function is a feature of a master operation mode
 
 # 4. Appendix
 
-## 4.1 Uninstallation
-
-### 4.1.1 Uninstall specific Sensor Driver Package
-
-For example, for IMX662:
-
-1. Uninstall the image sensor driver package
-
-   ```
-   sudo apt remove framos-imx662-driver
-   ```
-
-2. Reboot the system
-
-## 4.2 Configuration of Image Sensors (Command line)
-Alternatively, device tree overlays can be applied using the command line version of the `jetson-config-camera` tool. In this version, overlay files are passed as arguments. A general usage example is shown below.
-```
-sudo jetson-config-camera-cli.py <option> [arguments]
-```
-
-To get the list of all available overlays, pass the `list`, `-l` option:
-
-```
-sudo jetson-config-camera-cli.py -l
-```
-
-In the example below, command line version of the tool is used to configure Jetson Orin Nano with IMX662 sensor on the connector CAM0 streaming on 1 lane. The overlay for a FPA device must be specified each time the tool is launched. The exact name of a FPA can be verified with the `-l` option.
-
-```
-sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane".
-```
-
-Multiple sensors can also be configured with the command line version of the tool. In the first example below, Jetson Orin Nano was configured with two IMX662 sensors. The second example shows usage for two different sensors.
-
-```
- sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane" "Framos IMX662-CAM1-2Lane"
-```
-
-```
- sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane" "Framos IMX678-CAM1-2Lane"
-```
-
-For a configuration with the GMSL, the GMSL attribute is appended to the name of a configuration.
-```
- sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane-GMSL" "Framos IMX678-CAM1-2Lane-GMSL"
-```
-
-
-Reboot is required after applying the device tree overlays.
-
-## 4.3 Known Issues
+## 4.1 Known Issues
 In this chapter, issues that are known are listed. If the specific issue has a workaround  this also will be described.
 
 ### Driver issues
@@ -724,21 +816,3 @@ In this chapter, issues that are known are listed. If the specific issue has a w
 
 2. Frame rate and Exposure control ranges are updated after start stream. Driver is calculating one-line time reading current Image sensor registers settings. Those registers are modified by driver depending on various Image sensor configuration and set on start stream. After modifying those registers, one-line time is recalculated, and ranges of Frame rate and Exposure controls are updated.
 3. If the driver is supporting different pixel formats on certain resolution, control ranges will be taken from the first mode (first supported pixel resolution) and it could be that before first stream those are not the maximum supported ranges by sensor for that resolution and pixel format. Control ranges will be correctly updated after the start stream.
-
-&nbsp;
-# 5. Revision History
-| Version | Date           | Description                                                      |
-| ------- | -------------- | -----------------------------------------------------------------|
-| 3.5.0   | 2024-08-09     | Changes in Crosslink configuration procedure via I2C |
-| 3.4.0   | 2024-05-29     | Minor changes for L4T36.3; Updated chapters: "Configuration of Image Sensors (Interactive)" & "Configuration of Image Sensors (Command line)" |
-| 3.3.0   | 2023-12-22     | Added Crosslink configuration for FPA-4.A/AGX |
-| 3.2.0   | 2023-09-15     | Added Orin Nano & Orin NX platform.    |
-| 3.1.1   | 2023-03-29     | Minor cosmetic changes.    |
-| 3.1.0   | 2023-03-15     | Added chapter "Using CrossLink with GMSL". Minor improvements.    |
-| 3.0.0   | 2022-12-01     | Added ISP known issues. Added enumeration of chapters. Minor improvements.|
-| 2.4.0   | 2022-10-24     | Added ToF technology chapter "FSA FW update".                    |
-| 2.3.0   | 2022-08-03     | Added chapter "Working with the ToF technology". Added chapter "Working with the EVS technology".|
-| 2.2.10  | 2022-04-22     | Added chapter "Working with the GMSL SerDes technology".          |
-| 2.1.0   | 2021-11-05     | Added chapter "Configuration of image sensors on Target system". Updated chapter "First time mounting/Replacing ISB on Target board". Removed chapter  "Installation  and configuration of multiple image sensor packages on Target system".                                         |
-| 2.0.1   | 2021-05-13     | Minor improvements.                                               |
-| 2.0.0   | 2021-04-16     | Initial release for .deb packages.                                |
