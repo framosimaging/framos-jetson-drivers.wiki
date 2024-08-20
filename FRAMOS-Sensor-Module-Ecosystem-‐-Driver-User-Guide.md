@@ -1,4 +1,4 @@
-<font size = "6"> **FRAMOS Sensor Module Ecosystem - Driver Binary User Guide** </font>
+<font size = "6"> **FRAMOS Sensor Module Ecosystem - Driver User Guide** </font>
 
 <font size = "5"> Version Info </font> <br>
 Version: 3.5.0
