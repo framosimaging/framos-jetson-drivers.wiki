@@ -1,4 +1,4 @@
-### Compile and installation on target system(Jetson platform)
+### 1.2.1 Compile and installation on target system(Jetson platform)
 
 Prerequisites:
 - Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 6.0 (L4T 36.3)
