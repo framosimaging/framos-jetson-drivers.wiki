@@ -1,4 +1,4 @@
-### Cross-Compile on host system(Ubuntu 22.04)
+### 1.2.2 Cross-Compile on host system(Ubuntu 22.04)
 
 Prerequisites:
 - Installed Ubuntu 22.04 OS on Host System.
