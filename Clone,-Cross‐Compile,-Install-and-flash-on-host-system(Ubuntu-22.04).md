@@ -1,5 +1,3 @@
-### Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)
-
 Prerequisites:
 - Installed Ubuntu 22.04 OS on Host System.
 - Installed Nvidia JetPack 6.0 - It can be downloaded from [SDK Manager](https://developer.nvidia.com/embedded/downloads#?search=SDK) with its [SDK Manager Download Instructions](https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html). Log in required.
