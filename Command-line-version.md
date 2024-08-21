@@ -1,4 +1,4 @@
-### 1.3.2 Command line version
+### Command line version
 
 Alternatively, device tree overlays can be applied using the command line version of the `jetson-config-camera` tool. In this version, overlay files are passed as arguments. A general usage example is shown below.
 
