@@ -3,9 +3,9 @@
 	- [1.1 Prerequisites](#11-prerequisites)
 		- [1.1.1 Platform Preparations](#111-platform-preparations)
 		- [1.1.2 Mounting and Exchanging FSM on Target Board](#112-mounting-and-exchanging-fsm-on-target-board)
-	- [1.2 Compile and Installation](#12-compile-and-installation)
-		- [1.2.1 Clone, Compile and installation on target system(Jetson platform)](#121-clone-compile-and-installation-on-target-systemjetson-platform)
-		- [1.2.2 Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)](#122-clone-cross-compile-install-and-flash-on-host-systemubuntu-2204)
+	- [1.2 Clone, Compile and Install](#12-clone-compile-and-install)
+		- [1.2.1 Clone, Compile and Install on target system(Jetson platform)](#121-clone-compile-and-install-on-target-systemjetson-platform)
+		- [1.2.2 Clone, Cross-Compile, Install and Flash on host system(Ubuntu 22.04)](#122-clone-cross-compile-install-and-flash-on-host-systemubuntu-2204)
 	- [1.3 Configuration of Image Sensors on the Jetson platform(Target System)](#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
 	    - [1.3.1 Interactive version](#131-interactive-version)
 	    - [1.3.2 Command line version](#132-command-line-version)
@@ -66,15 +66,15 @@ Procedure:
 
 3. Replug DC power and power on the Target.
 
-## 1.2 Compile and Installation
-Compile and install can be used with two methods:
-* Compile and installation on target system(Jetson platform)
-* Cross-Compile on host system(Ubuntu 22.04)
+## 1.2 Clone, Compile and Install
+Clone, Compile and Install can be used with two methods:
+* Clone, Compile and Install on target system(Jetson platform)
+* Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)
 
 The user chooses which of the two methods he wants to use.
 
 
-### 1.2.1 Clone, Compile and installation on target system(Jetson platform)
+### 1.2.1 Clone, Compile and Install on target system(Jetson platform)
 
 Prerequisites:
 - Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 6.0 (L4T 36.3)
