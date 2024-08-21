@@ -1,4 +1,4 @@
-### 1.2.2 Cross-Compile on host system(Ubuntu 22.04)
+### Cross-Compile on host system(Ubuntu 22.04)
 
 Prerequisites:
 - Installed Ubuntu 22.04 OS on Host System.
@@ -83,4 +83,3 @@ Prerequisites:
         
         sudo ./flash.sh jetson-orin-nano-devkit-nvme internal
         ```
-11. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
