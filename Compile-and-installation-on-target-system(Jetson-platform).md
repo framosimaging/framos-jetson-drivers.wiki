@@ -1,4 +1,4 @@
-### 1.2.1 Compile and installation on target system(Jetson platform)
+### Compile and installation on target system(Jetson platform)
 
 Prerequisites:
 - Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 6.0 (L4T 36.3)
@@ -41,4 +41,3 @@ Prerequisites:
     sudo mkdir /opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware /opt/framos/.
     ```
-7. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
