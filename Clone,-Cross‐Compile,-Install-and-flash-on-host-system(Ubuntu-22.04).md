@@ -1,4 +1,4 @@
-### Cross-Compile on host system(Ubuntu 22.04)
+### Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)
 
 Prerequisites:
 - Installed Ubuntu 22.04 OS on Host System.
