@@ -1,4 +1,4 @@
-### 1.3.1 Interactive version
+### Interactive version
 
 The interactive version of the `jetson-config-camera` tool on the Jetson platforms can be started with the following command:
 
