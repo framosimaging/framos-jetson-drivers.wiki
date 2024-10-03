@@ -104,20 +104,26 @@ Prerequisites:
     ```
     NOTE: After installation, nvidia-oot kernel modules are installed in */lib/modules/5.15.136-tegra/updates/...* and device tree overlays in */boot/framos/dtbo/...*
 
-4. Copy scripts for configuration of Image Sensors to /usr/bin/ :
+4. Copy the kernel Image that contains the [bug-fix](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834) from NVIDIA.
+   It is recommended to backup original Image beforehand and uncomment backup options in /boot/extlinux/extlinux.conf
+    ```
+    sudo cp ~/framos-jetson-drivers/build/Image /boot/
+    ```
+
+5. Copy scripts for configuration of Image Sensors to /usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/jetson-config-camera*.py /usr/bin/.
     ```
-5. Copy scripts for CrossLink configuration to /usr/bin/ :
+6. Copy scripts for CrossLink configuration to /usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/crosslink_configurator /usr/bin/.
     ```
-6. Copy firmware for CrossLink to /opt/framos/ :
+7. Copy firmware for CrossLink to /opt/framos/ :
     ```
     sudo mkdir /opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware /opt/framos/.
     ```
-7. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
+8. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
 
 ### 1.2.2 Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)
 
@@ -161,31 +167,36 @@ Prerequisites:
     ```
     cp ~/framos-jetson-drivers/build/cross-compile_build.sh $L4T_DIR
     ```
-5. Cross-compile kernel image, kernel modules(nvidia-oot) and device tree overlays
+5. Copy kernel fix provided by NVIDIA [here](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834)
+    ```
+    cp ~/framos-jetson-drivers/source/kernel/kernel-jammy-src/drivers/of/address.c $L4T_SOURCE/kernel/kernel-jammy-src/drivers/of/
+    ```
+
+6. Cross-compile kernel image, kernel modules(nvidia-oot) and device tree overlays
     ```
     cd $L4T_DIR
 
     source cross-compile_build.sh
     build_all
     ```
-6. Install kernel image, kernel modules(nvidia-oot) and device tree overlays to the $L4T_DIR/rootfs
+7. Install kernel image, kernel modules(nvidia-oot) and device tree overlays to the $L4T_DIR/rootfs
     ```
     install_all
     ```
-7. Copy scripts for configuration of Image Sensors to $L4T_DIR/rootfs/usr/bin/ :
+8. Copy scripts for configuration of Image Sensors to $L4T_DIR/rootfs/usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/jetson-config-camera*.py $L4T_DIR/rootfs/usr/bin/.
     ```
-8. Copy scripts for CrossLink configuration to $L4T_DIR/rootfs/usr/bin/ :
+9. Copy scripts for CrossLink configuration to $L4T_DIR/rootfs/usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/crosslink_configurator $L4T_DIR/rootfs/usr/bin/.
     ```
-9. Copy firmware for CrossLink to $L4T_DIR/rootfs/opt/framos/ :
+10. Copy firmware for CrossLink to $L4T_DIR/rootfs/opt/framos/ :
     ```
     sudo mkdir $L4T_DIR/rootfs/opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware $L4T_DIR/rootfs/opt/framos/.
     ```
-10. Flash Jetson platform (Target System)
+11. Flash Jetson platform (Target System)
    - for AGX Orin Developer Kit
         ```
         cd $L4T_DIR
@@ -204,7 +215,7 @@ Prerequisites:
         
         sudo ./flash.sh jetson-orin-nano-devkit-nvme internal
         ```
-11. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
+12. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
 
 ## 1.3 Configuration of Image Sensors on the Jetson platform(Target System)
 The device tree overlay is used for configuration of Jetson platforms, and it must be applied before using the image sensor. The device tree overlay file defines FPA, sensor, connector on which the sensor will be used and number of CSI lanes. The overlay files are automatically installed to the `/boot/framos/dtbo` directory with the image sensor driver package. The overlays can be applied with the `jetson-config-camera` tool, which is available in two versions: interactive and command line. Both versions are located in the  `/usr/bin` directory.
