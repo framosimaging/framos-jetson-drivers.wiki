@@ -3,9 +3,10 @@
 	- [1.1 Prerequisites](#11-prerequisites)
 		- [1.1.1 Platform Preparations](#111-platform-preparations)
 		- [1.1.2 Mounting and Exchanging FSM on Target Board](#112-mounting-and-exchanging-fsm-on-target-board)
-	- [1.2 Clone, Compile and Install](#12-clone-compile-and-install)
-		- [1.2.1 Clone, Compile and Install on target system(Jetson platform)](#121-clone-compile-and-install-on-target-systemjetson-platform)
-		- [1.2.2 Clone, Cross-Compile, Install and Flash on host system(Ubuntu 22.04)](#122-clone-cross-compile-install-and-flash-on-host-systemubuntu-2204)
+	- [1.2 Get and Install Framos drivers](#12-get-and-install-framos-drivers)
+		- [1.2.1 Install binaries‐debian on target system(Jetson platform)](#121-install-binariesdebian-on-target-systemjetson-platform)
+		- [1.2.2 Clone, Compile and Install on target system(Jetson platform)](#122-clone-compile-and-install-on-target-systemjetson-platform)
+		- [1.2.3 Clone, Cross-Compile, Install and Flash on host system(Ubuntu 22.04)](#123-clone-cross-compile-install-and-flash-on-host-systemubuntu-2204)
 	- [1.3 Configuration of Image Sensors on the Jetson platform(Target System)](#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
 	    - [1.3.1 Interactive version](#131-interactive-version)
 	    - [1.3.2 Command line version](#132-command-line-version)
@@ -66,15 +67,29 @@ Procedure:
 
 3. Replug DC power and power on the Target.
 
-## 1.2 Clone, Compile and Install
-Clone, Compile and Install can be used with two methods:
+## 1.2 Get and Install Framos drivers
+Three methods:
+* Install binaries‐debian on target system(Jetson platform)
 * Clone, Compile and Install on target system(Jetson platform)
 * Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)
 
-The user chooses which of the two methods he wants to use.
+The user chooses which of the three methods he wants to use.
 
 
-### 1.2.1 Clone, Compile and Install on target system(Jetson platform)
+### 1.2.1 Install binaries‐debian on target system(Jetson platform)
+
+Prerequisites:
+- Nvidia Jetson platform (Target System) flashed with clean Nvidia JetPack 6.0 (L4T 36.3)
+- Nvidia Jetson platform (Target System) connected to Internet
+
+1. Download ` framos-drivers_*_arm64.deb ` Debian file from [release page](https://github.com/framosimaging/framos-jetson-drivers/releases) to target system(Jetson platform).
+
+2. Install Debian file:
+    ```
+    sudo apt install ./framos-drivers_*_arm64.deb
+    ```
+
+### 1.2.2 Clone, Compile and Install on target system(Jetson platform)
 
 Prerequisites:
 - Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 6.0 (L4T 36.3)
@@ -125,7 +140,7 @@ Prerequisites:
     ```
 8. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
 
-### 1.2.2 Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)
+### 1.2.3 Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)
 
 Prerequisites:
 - Installed Ubuntu 22.04 OS on Host System.
