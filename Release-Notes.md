@@ -34,3 +34,11 @@
 |Master/Slave Synchronization |+     |+     |+     |+     |+     |+     |+     |+     |+     |+     |-     |+     |+     |+     |+     |+     |+     |
 |Fast Trigger Mode            |+     |-     |-     |-     |-     |-     |+     |+     |-     |-     |-     |-     |-     |-     |-     |-     |+     |
 |HDR                          |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |
+
+## Implemented resolutions, frame rate and number of MIPI CSI lanes
+
+
+## Known limitations and issues
+
+
+## Notes
