@@ -35,7 +35,7 @@
 |Fast Trigger Mode            |+     |-     |-     |-     |-     |-     |+     |+     |-     |-     |-     |-     |-     |-     |-     |-     |+     |
 |HDR                          |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |-     |
 
-## Implemented resolutions, frame rate and number of MIPI CSI lanes
+## Implemented resolutions, frame rate, number of MIPI CSI lanes and bpp
 
 IMX296
 | MODE | RESOLUTION | MOD-DESCRIPTION | FPS -  1lane/10b |
@@ -67,6 +67,22 @@ IMX412
 | 3    | 1920x1080  | BINNING H2V2 + CROP | 124.0893702      | -                | 248.2136067      | -                |
 
 IMX464
+| MODE | RESOLUTION | MOD-DESCRIPTION | FPS -  2lane/10b | FPS -  2lane/12b | FPS -  4lane/10b | FPS -  4lane/12b |
+| ---- | ---------- | --------------- | ---------------- | ---------------- | ---------------- | ---------------- |
+| 0    | 2712x1538  | FULL_PIX        | 30.00003         | 30.00003         | 90.00009         | 60.00006         |
+| 1    | 1920x1080  | CROP            | 41.52688716      | 41.52688716      | 124.5806615      | 83.05377433      |
+
+IMX530
+| MODE | RESOLUTION | MOD-DESCRIPTION | FPS -  4lane/10b | FPS -  4lane/12b |
+| ---- | ---------- | --------------- | ---------------- | ---------------- |
+| 0    | 5328x4608  | FULL-PIX        | -                | 14.68349434      |
+| 1    | 4512x4512  | CROP            | 17.92988697      | 14.98729078      |
+| 2    | 5328x3040  | CROP            | -                | 21.95108245      |
+| 3    | 4064x3008  | CROP            | 26.52891439      | 22.17507309      |
+| 4    | 2656x2304  | BINNING         | -                | 53.26220344      |
+
+IMX565
+
 
 
 
