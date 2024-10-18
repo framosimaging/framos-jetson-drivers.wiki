@@ -37,6 +37,16 @@
 
 ## Implemented resolutions, frame rate and number of MIPI CSI lanes
 
+IMX296
+
+| MODE   | RESOLUTION | MOD-DESCRIPTION | FPS -  1lane/10b |
+|--------|------------|-----------------|------------------|
+| 0      | 1456x1088  | FULL_PIX        | 60.37899169      |
+| 1      | 1280x720   | CROP            | 90.36641594      |
+| 2      | 728x544    | BINNING H2V2    | 121.534593       |
+
+
+
 
 ## Known limitations and issues
 
