@@ -1,3 +1,5 @@
+## L4T 36.3
+
 ## Supported sensors, platforms & related FPAs, GMSL
 
 | Framos Sensor module  | Jetson AGX Orin developer kit | Jetson Orin Nano / NX developer kit | GMSL supported |
