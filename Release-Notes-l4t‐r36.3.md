@@ -1,6 +1,6 @@
 ## Supported sensors, platforms & related FPAs, GMSL
 
-Supported FPAs on Jetson AGX Orin developer kit: **FPA-4.A/AGX and **FPA-4.A/TXA**
+Supported FPAs on Jetson AGX Orin developer kit: **FPA-4.A/AGX** and **FPA-4.A/TXA**
 
 Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
