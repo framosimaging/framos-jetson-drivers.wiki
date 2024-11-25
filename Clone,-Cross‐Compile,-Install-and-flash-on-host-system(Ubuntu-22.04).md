@@ -11,7 +11,7 @@ Prerequisites:
     cd <install-path>/Linux_for_Tegra/source
     ./source_sync.sh -k -t jetson_36.4
     ```
-- Downloaded & Extracted Toolchain - refer to the [Jetson Linux Toolchain](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/AT/JetsonLinuxToolchain.html) chapter in the Nvidia Jetson Development Guide. [Bootlin Toolchain GCC 11.3 Direct Download link](https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/toolchain/aarch64--glibc--stable-2022.08-1.tar.bz2)
+- Downloaded & Extracted Toolchain - refer to the "Jetson Linux Toolchain" chapter in the Nvidia Jetson Development Guide. [Bootlin Toolchain GCC 11.3 Direct Download link](https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/toolchain/aarch64--glibc--stable-2022.08-1.tar.bz2)
 
 - Run a script from Nvidia that installs the packages required for flashing:
     ```
