@@ -1,10 +1,15 @@
 Prerequisites:
 - Installed Ubuntu 22.04 OS on Host System.
-- Installed Nvidia JetPack 6.0 - It can be downloaded from [SDK Manager](https://developer.nvidia.com/embedded/downloads#?search=SDK) with its [SDK Manager Download Instructions](https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html). Log in required.
-- Downloaded Kernel Source L4T 36.3 - refer to [Kernel Customization](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/SD/Kernel/KernelCustomization.html) chapter in Nvidia Jetson Development Guide. It is recommended to follow the instructions in the [Obtaining the kernel Sources with Git](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/SD/Kernel/KernelCustomization.html#obtaining-the-kernel-sources) section. Checkout every git repository to initial commit of L4T r36.3 (tag: jetson_36.3).
+- Installed Nvidia JetPack 6.0 or 6.1 - It can be downloaded from [SDK Manager](https://developer.nvidia.com/embedded/downloads#?search=SDK) with its [SDK Manager Download Instructions](https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html). Log in required.
+- Downloaded Kernel Source L4T 36.3 or L4T 36.4 - refer to "Kernel Customization" chapter in Nvidia Jetson Development Guide. It is recommended to follow the instructions in the "Obtaining the Kernel Sources" section. Checkout every git repository to initial commit of L4T r36.3 (tag: jetson_36.3) or L4T r36.4 (tag: jetson_36.4).
     ```
     cd <install-path>/Linux_for_Tegra/source
     ./source_sync.sh -k -t jetson_36.3
+    ```
+    or
+    ```
+    cd <install-path>/Linux_for_Tegra/source
+    ./source_sync.sh -k -t jetson_36.4
     ```
 - Downloaded & Extracted Toolchain - refer to the [Jetson Linux Toolchain](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/AT/JetsonLinuxToolchain.html) chapter in the Nvidia Jetson Development Guide. [Bootlin Toolchain GCC 11.3 Direct Download link](https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/toolchain/aarch64--glibc--stable-2022.08-1.tar.bz2)
 
@@ -38,7 +43,7 @@ Prerequisites:
     ```
     cp ~/framos-jetson-drivers/build/cross-compile_build.sh $L4T_DIR
     ```
-5. Copy kernel fix provided by NVIDIA [here](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834)
+5. [Only for JetPack 6.0 (L4T 36.3)] Copy kernel fix provided by NVIDIA [here](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834)
     ```
     cp ~/framos-jetson-drivers/source/kernel/kernel-jammy-src/drivers/of/address.c $L4T_SOURCE/kernel/kernel-jammy-src/drivers/of/
     ```
