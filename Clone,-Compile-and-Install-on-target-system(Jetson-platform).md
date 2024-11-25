@@ -30,7 +30,7 @@ Prerequisites:
     ```
     install_all
     ```
-    NOTE: After installation, nvidia-oot kernel modules are installed in */lib/modules/5.*/updates/...* and device tree overlays in */boot/framos/dtbo/...*
+    NOTE: After installation, nvidia-oot kernel modules are installed in */lib/modules/.../updates/...* and device tree overlays in */boot/framos/dtbo/...*
 
 5. Copy scripts for configuration of Image Sensors to /usr/bin/ :
     ```
