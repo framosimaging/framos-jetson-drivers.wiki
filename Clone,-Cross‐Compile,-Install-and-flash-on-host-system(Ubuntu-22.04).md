@@ -34,44 +34,56 @@ Prerequisites:
 
     git clone https://github.com/framosimaging/framos-jetson-drivers.git
     ```
-3. Copy & replace Nvidia clean L4T source files & folders with Framos modified files & folders from github
+3. Checkout to the branch depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
+    ```
+    cd ~/framos-jetson-drivers
+
+    git checkout l4t-r36.3
+    ```
+   or
+    ```
+    cd ~/framos-jetson-drivers
+
+    git checkout l4t-r36.4
+    ```
+4. Copy & replace Nvidia clean L4T source files & folders with Framos modified files & folders from github
     ```
     cp -r ~/framos-jetson-drivers/source/hardware $L4T_SOURCE/.
     cp -r ~/framos-jetson-drivers/source/nvidia-oot $L4T_SOURCE/.
     ```
-4. Copy script for building to $L4T_DIR path:
+5. Copy script for building to $L4T_DIR path:
     ```
     cp ~/framos-jetson-drivers/build/cross-compile_build.sh $L4T_DIR
     ```
-5. [Only for JetPack 6.0 (L4T 36.3)] Copy kernel fix provided by NVIDIA [here](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834)
+6. [Only for JetPack 6.0 (L4T 36.3)] Copy kernel fix provided by NVIDIA [here](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834)
     ```
     cp ~/framos-jetson-drivers/source/kernel/kernel-jammy-src/drivers/of/address.c $L4T_SOURCE/kernel/kernel-jammy-src/drivers/of/
     ```
-6. Cross-compile kernel image, kernel modules(nvidia-oot) and device tree overlays
+7. Cross-compile kernel image, kernel modules(nvidia-oot) and device tree overlays
     ```
     cd $L4T_DIR
 
     source cross-compile_build.sh
     build_all
     ```
-7. Install kernel image, kernel modules(nvidia-oot) and device tree overlays to the $L4T_DIR/rootfs
+8. Install kernel image, kernel modules(nvidia-oot) and device tree overlays to the $L4T_DIR/rootfs
     ```
     install_all
     ```
-8. Copy scripts for configuration of Image Sensors to $L4T_DIR/rootfs/usr/bin/ :
+9. Copy scripts for configuration of Image Sensors to $L4T_DIR/rootfs/usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/jetson-config-camera*.py $L4T_DIR/rootfs/usr/bin/.
     ```
-9. Copy scripts for CrossLink configuration to $L4T_DIR/rootfs/usr/bin/ :
+10. Copy scripts for CrossLink configuration to $L4T_DIR/rootfs/usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/crosslink_configurator $L4T_DIR/rootfs/usr/bin/.
     ```
-10. Copy firmware for CrossLink to $L4T_DIR/rootfs/opt/framos/ :
+11. Copy firmware for CrossLink to $L4T_DIR/rootfs/opt/framos/ :
     ```
     sudo mkdir $L4T_DIR/rootfs/opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware $L4T_DIR/rootfs/opt/framos/.
     ```
-11. Flash Jetson platform (Target System)
+12. Flash Jetson platform (Target System)
    - for AGX Orin Developer Kit
         ```
         cd $L4T_DIR
