@@ -16,6 +16,12 @@ Prerequisites:
     ```
     cd ~/framos-jetson-drivers
 
+    git checkout l4t-r36.3
+    ```
+    or
+    ```
+    cd ~/framos-jetson-drivers
+
     git checkout l4t-r36.4
     ```
 
