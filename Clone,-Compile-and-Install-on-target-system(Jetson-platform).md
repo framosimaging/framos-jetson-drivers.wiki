@@ -1,5 +1,5 @@
 Prerequisites:
-- Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 6.0 (L4T 36.3)
+- Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 6.0 (L4T 36.3) or 6.1 (L4T 36.4)
 - Nvidia Jetson platform (Target System) connected to Internet
 - Install packages required for building:
     ```
@@ -12,25 +12,25 @@ Prerequisites:
 
     git clone https://github.com/framosimaging/framos-jetson-drivers.git
     ```
+2. Checkout to the branch depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
+    ```
+    cd ~/framos-jetson-drivers
 
-2. Compile kernel modules(nvidia-oot) and device tree overlays
+    git checkout l4t-r36.4
+    ```
+
+3. Compile kernel modules(nvidia-oot) and device tree overlays
     ```
     cd ~/framos-jetson-drivers/build
 
     source target_build.sh
     build_all
     ```
-3. Install kernel modules(nvidia-oot) and device tree overlays
+4. Install kernel modules(nvidia-oot) and device tree overlays
     ```
     install_all
     ```
-    NOTE: After installation, nvidia-oot kernel modules are installed in */lib/modules/5.15.136-tegra/updates/...* and device tree overlays in */boot/framos/dtbo/...*
-
-4. Copy the kernel Image that contains the [bug-fix](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834) from NVIDIA.
-   It is recommended to backup original Image beforehand and uncomment backup options in /boot/extlinux/extlinux.conf
-    ```
-    sudo cp ~/framos-jetson-drivers/build/Image /boot/
-    ```
+    NOTE: After installation, nvidia-oot kernel modules are installed in */lib/modules/5.*/updates/...* and device tree overlays in */boot/framos/dtbo/...*
 
 5. Copy scripts for configuration of Image Sensors to /usr/bin/ :
     ```
