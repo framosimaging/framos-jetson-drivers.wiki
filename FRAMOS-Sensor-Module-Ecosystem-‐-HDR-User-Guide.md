@@ -2,7 +2,7 @@
 
 This document contains information on how to run an HDR stream on the Nvidia Jetson platform. The supported mode is digital overlapping (DOL2) combining two images. Other HDR modes (Clear, DOL3, etc.) are not supported.
 
-![HDR example](./hdr_example.png)
+![HDR example](https://github.com/framosimaging/framos-jetson-drivers/wiki/images/hdr_example.png)
 
 ## 1.1 Prerequisites
 
@@ -116,7 +116,7 @@ For thorough tuning of the scene, we recommend contacting your Framos representa
 
 ## 3.1 Pink artefacts or saturation of static image
 
-![Pink artefacts static](./pink_issue_static.png)
+![Pink artefacts static](https://github.com/framosimaging/framos-jetson-drivers/wiki/images/pink_artefact_static.png)
 
 Possible solutions:
 
@@ -125,13 +125,13 @@ Possible solutions:
 
 ## 3.2 Pink artefacts with fast-moving objects
 
-![Pink artefacts dynamic](./pink_issue_dynamic.png)
+![Pink artefacts dynamic](https://github.com/framosimaging/framos-jetson-drivers/wiki/images/pink_artefact_dynamic.png)
 
 Set AE.lock in argus camera, reduce short and long exposure (keep the ratio if possible), and increase gain via v4l2-ctl commands.
 
 ## 3.3 Loss of sharpness
 
-![Loss of sharpness](./loss_of_focus.png)
+![Loss of sharpness](https://github.com/framosimaging/framos-jetson-drivers/wiki/images/loss_of_sharpness.png)
 
 DOL2 technology combines two images, which may result in a slight loss of sharpness. To mitigate this increase the 'Edge Enhance Strength' in the `argus_camera` GUI.
 
