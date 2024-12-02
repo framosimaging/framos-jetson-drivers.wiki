@@ -25,7 +25,6 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 | IMX900                |               +               |                 +                   |        +       |
 
 ## Driver features
-
 | Framos Sensor module  | Gain(Analog/Digital) | Frame Rate | Exposure | Black Level | Test Pattern | Data Rate | Master/Master Synchronization | Master/Slave Synchronization | *Fast Trigger Mode | *Sequential Trigger Mode | HDR |
 |-----------------------|----------------------|------------|----------|-------------|--------------|-----------|-------------------------------|------------------------------|--------------------|--------------------------|-----|
 | IMX296                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          +         |             +            |  /  |
@@ -39,15 +38,17 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 | IMX577                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          /         |             /            |  -  |
 | IMX585                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
 | IMX636                |           /          |      /     |     /    |      /      |       /      |     /     |               /               |               /              |          /         |             /            |  /  |
-| IMX662                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
+| IMX662                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |
 | IMX675                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
-| IMX676                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
-| IMX678                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
+| IMX676                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |
+| IMX678                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |
 | IMX715                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
 | IMX900                |           +          |      +     |     +    |      +      |       +      |     +     |               /               |               +              |          +         |             +            |  -  |
 
 
 **+** supported on sensor and implemented in driver
+
++** limited support
 
 **-** supported on sensor but not implemented in driver
 
