@@ -7,4 +7,6 @@
 
 Detailed guide and additional options and descriptions - [FRAMOS Sensor Module Ecosystem ‐ Driver User Guide](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide)
 
+Detailed guide on basic ISP file override - [FRAMOS Sensor Module Ecosystem ‐ ISP override User Guide](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-ISP-override-User-Guide)
+
 Detailed guide on HDR implementation - [FRAMOS Sensor Module Ecosystem ‐ HDR User Guide](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-HDR-User-Guide)
