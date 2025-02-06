@@ -3,12 +3,12 @@ Prerequisites:
 - Installed [Nvidia JetPack/L4T currently supported by Framos drivers](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure) - It can be downloaded from [SDK Manager](https://developer.nvidia.com/embedded/downloads#?search=SDK) with its [SDK Manager Download Instructions](https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html). Log in required.
 - Downloaded Nvidia JetPack/L4T Kernel Source - refer to "Kernel Customization" chapter in Nvidia Jetson Development Guide. It is recommended to follow the instructions in the "Obtaining the Kernel Sources" section.
 
-   - Checkout to correct "source_sync tag" for desired Nvidia JetPack/L4T.
+   - Checkout to correct "Nvidia tag" for desired Nvidia JetPack/L4T.
     ```
     cd <install-path>/Linux_for_Tegra/source
-    ./source_sync.sh -k -t <source_sync tag>
+    ./source_sync.sh -k -t <Nvidia tag>
     ```
-    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to "source_sync tag" jetson_36.4.3
+    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to "Nvidia tag" jetson_36.4.3
          ```
          ./source_sync.sh -k -t jetson_36.4.3
          ```
@@ -36,15 +36,15 @@ Prerequisites:
 
     git clone https://github.com/framosimaging/framos-jetson-drivers.git
     ```
-3. Checkout to the "framos-jetson-drivers branch" depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
-    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to framos-jetson-drivers branch l4t-r36.4.3
+3. Checkout to the "Framos branch" depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
+    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to Framos branch l4t-r36.4.3
 
        ```
        cd ~/framos-jetson-drivers
 
        git checkout l4t-r36.4.3
        ```
-     - "framos-jetson-drivers branch" for desired Jetpack/L4T version can be found in [Short procedure table](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure)
+     - "Framos branch" for desired Jetpack/L4T version can be found in [Short procedure table](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure)
 
 4. Copy & replace Nvidia clean L4T source files & folders with Framos modified files & folders from github
     ```
