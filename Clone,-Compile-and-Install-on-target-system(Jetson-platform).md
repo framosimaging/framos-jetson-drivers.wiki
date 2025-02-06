@@ -12,15 +12,15 @@ Prerequisites:
 
     git clone https://github.com/framosimaging/framos-jetson-drivers.git
     ```
-2. Checkout to the "framos-jetson-drivers branch" depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
-    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to framos-jetson-drivers branch l4t-r36.4.3
+2. Checkout to the "Framos branch" depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
+    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to Framos branch l4t-r36.4.3
 
        ```
        cd ~/framos-jetson-drivers
 
        git checkout l4t-r36.4.3
        ```
-     - "framos-jetson-drivers branch" for desired Jetpack/L4T version can be found in [Short procedure table](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure)
+     - "Framos branch" for desired Jetpack/L4T version can be found in [Short procedure table](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure)
 
 3. Compile kernel modules(nvidia-oot) and device tree overlays
     ```
