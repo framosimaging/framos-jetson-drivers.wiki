@@ -1,5 +1,5 @@
 Prerequisites:
-- Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 6.0 (L4T 36.3) or 6.1 (L4T 36.4)
+- Nvidia Jetson platform (Target System) flashed with [Nvidia JetPack/L4T currently supported by Framos drivers](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure)
 - Nvidia Jetson platform (Target System) connected to Internet
 - Install packages required for building:
     ```
@@ -12,18 +12,15 @@ Prerequisites:
 
     git clone https://github.com/framosimaging/framos-jetson-drivers.git
     ```
-2. Checkout to the branch depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
-    ```
-    cd ~/framos-jetson-drivers
+2. Checkout to the "framos-jetson-drivers branch" depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
+    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to framos-jetson-drivers branch l4t-r36.4.3
 
-    git checkout l4t-r36.3
-    ```
-    or
-    ```
-    cd ~/framos-jetson-drivers
+       ```
+       cd ~/framos-jetson-drivers
 
-    git checkout l4t-r36.4
-    ```
+       git checkout l4t-r36.4.3
+       ```
+     - "framos-jetson-drivers branch" for desired Jetpack/L4T version can be found in [Short procedure table](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure)
 
 3. Compile kernel modules(nvidia-oot) and device tree overlays
     ```
