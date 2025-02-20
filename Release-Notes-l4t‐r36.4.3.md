@@ -6,6 +6,7 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
 | Framos Sensor module  | Jetson AGX Orin developer kit | Jetson Orin Nano / NX developer kit | GMSL supported |
 |-----------------------|-------------------------------|-------------------------------------|----------------|
+| IMX283                |               +               |                 +                   |        +       |
 | IMX296                |               +               |                 +                   |        +       |
 | IMX304                |               +               |                 -                   |        +       |
 | IMX335                |               +               |                 +                   |        +       |
@@ -27,6 +28,7 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 ## Driver features
 | Framos Sensor module  | Gain(Analog/Digital) | Frame Rate | Exposure | Black Level | Test Pattern | Data Rate | Master/Master Synchronization | Master/Slave Synchronization | *Fast Trigger Mode | *Sequential Trigger Mode | HDR |
 |-----------------------|----------------------|------------|----------|-------------|--------------|-----------|-------------------------------|------------------------------|--------------------|--------------------------|-----|
+| IMX283                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               /              |          /         |             /            |  /  |
 | IMX296                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          +         |             +            |  /  |
 | IMX304                |           +          |      +     |     +    |      +      |       +      |     -     |               /               |               +              |          -         |             -            |  /  |
 | IMX335                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
@@ -58,6 +60,15 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
 
 ## Implemented resolutions, frame rate, number of MIPI CSI lanes and bpp
+
+**IMX283**
+
+| MODE | RESOLUTION | MOD-DESCRIPTION        | FPS -  4lane/10b | FPS -  4lane/12b |
+| ---- | ---------- | ---------------------- | ---------------- |----------------- |
+| 0    | 5496x3694  | FULL_PIX               | 24.71            | 24.71            |
+| 1    | 5496x3112  | CROP                   | 29.66            | -                |
+| 2    | 3840x2160  | CROP                   | 42.67            | -                |
+| 3    | 1920x1080  | BINNING H2V2 + CROP    | -                | 59.95            |
 
 **IMX296**
 
