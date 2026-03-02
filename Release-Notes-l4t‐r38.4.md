@@ -4,46 +4,51 @@ Supported FPAs on Jetson AGX Orin developer kit: **FPA-4.A/AGX** and **FPA-4.A/T
 
 Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
-| Framos Sensor module  | Jetson AGX Thor developer kit | GMSL supported |
-|-----------------------|-------------------------------|----------------|
-| IMX296                |               +               |        +       |
-| IMX304                |               +               |        +       |
-| IMX335                |               +               |        +       |
-| IMX412                |               +               |        +       |
-| IMX464                |               +               |        +       |
-| IMX530                |               +               |        +       |
-| IMX565                |               +               |        +       |
-| IMX568                |               +               |        +       |
-| IMX577                |               +               |        +       |
-| IMX585                |               +               |        +       |
-| IMX636                |               +               |        -       |
-| IMX662                |               +               |        +       |
-| IMX675                |               +               |        +       |
-| IMX676                |               +               |        +       |
-| IMX678                |               +               |        +       |
-| IMX715                |               +               |        +       |
-| IMX900                |               +               |        +       |
+| Framos Sensor module  | Jetson AGX Orin developer kit | Jetson Orin Nano / NX developer kit | GMSL supported |
+|-----------------------|-------------------------------|-------------------------------------|----------------|
+| IMX283                |               +               |                 +                   |        +       |
+| IMX296                |               +               |                 +                   |        +       |
+| IMX304                |               +               |                 -                   |        +       |
+| IMX335                |               +               |                 +                   |        +       |
+| IMX412                |               +               |                 +                   |        +       |
+| IMX464                |               +               |                 +                   |        +       |
+| IMX530                |               +               |                 -                   |        +       |
+| IMX565                |               +               |                 +                   |        +       |
+| IMX568                |               +               |                 +                   |        +       |
+| IMX577                |               +               |                 +                   |        +       |
+| IMX585                |               +               |                 +                   |        +       |
+| IMX636                |               +               |                 -                   |        -       |
+| IMX662                |               +               |                 +                   |        +       |
+| IMX675                |               +               |                 +                   |        +       |
+| IMX676                |               +               |                 +                   |        +       |
+| IMX678                |               +               |                 +                   |        +       |
+| IMX838                |               +               |                 +                   |        +       |
+| IMX715                |               +               |                 +                   |        +       |
+| IMX900                |               +               |                 +                   |        +       |
 
 ## Driver features
-| Framos Sensor module  | Gain(Analog/Digital) | Frame Rate | Exposure | Black Level | Test Pattern | Data Rate | Master/Master Synchronization | Master/Slave Synchronization | *Fast Trigger Mode | *Sequential Trigger Mode | HDR |
-|-----------------------|----------------------|------------|----------|-------------|--------------|-----------|-------------------------------|------------------------------|--------------------|--------------------------|-----|
-| IMX296                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          +         |             +            |  /  |
-| IMX304                |           +          |      +     |     +    |      +      |       +      |     -     |               /               |               +              |          -         |             -            |  /  |
-| IMX335                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
-| IMX412                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          /         |             /            |  -  |
-| IMX464                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
-| IMX530                |           +          |      +     |     +    |      +      |       +      |     -     |               /               |               +              |          -         |             -            |  /  |
-| IMX565                |           +          |      +     |     +    |      +      |       +      |     +     |               /               |               +              |          +         |             +            |  /  |
-| IMX568                |           +          |      +     |     +    |      +      |       +      |     +     |               /               |               +              |          +         |             +            |  /  |
-| IMX577                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          /         |             /            |  -  |
-| IMX585                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
-| IMX636                |           /          |      /     |     /    |      /      |       /      |     /     |               /               |               /              |          /         |             /            |  /  |
-| IMX662                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |
-| IMX675                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
-| IMX676                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |
-| IMX678                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |
-| IMX715                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |
-| IMX900                |           +          |      +     |     +    |      +      |       +      |     +     |               /               |               +              |          +         |             +            |  -  |
+
+| Framos Sensor module  | Gain(Analog/Digital) | Frame Rate | Exposure | Black Level | Test Pattern | Data Rate | Master/Master Synchronization | Master/Slave Synchronization | *Fast Trigger Mode | *Sequential Trigger Mode | HDR | Conversion gain |
+|-----------------------|----------------------|------------|----------|-------------|--------------|-----------|-------------------------------|------------------------------|--------------------|--------------------------|-----|-----------------|
+| IMX283                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               /              |          /         |             /            |  /  |        /        |
+| IMX296                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          +         |             +            |  /  |        /        |
+| IMX304                |           +          |      +     |     +    |      +      |       +      |     -     |               /               |               +              |          -         |             -            |  /  |        /        |
+| IMX335                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |        /        |
+| IMX412                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          /         |             /            |  -  |        /        |
+| IMX464                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |        +        |
+| IMX530                |           +          |      +     |     +    |      +      |       +      |     -     |               /               |               +              |          -         |             -            |  /  |        /        |
+| IMX565                |           +          |      +     |     +    |      +      |       +      |     +     |               /               |               +              |          +         |             +            |  /  |        /        |
+| IMX568                |           +          |      +     |     +    |      +      |       +      |     +     |               /               |               +              |          +         |             +            |  /  |        /        |
+| IMX577                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          /         |             /            |  -  |        /        |
+| IMX585                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |        +        |
+| IMX636                |           /          |      /     |     /    |      /      |       /      |     /     |               /               |               /              |          /         |             /            |  /  |        /        |
+| IMX662                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |        +        |
+| IMX675                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |        +        |
+| IMX676                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |        +        |
+| IMX678                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |        +        |
+| IMX715                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |        /        |
+| IMX838                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            | +** |        +        |
+| IMX900                |           +          |      +     |     +    |      +      |       +      |     +     |               /               |               +              |          +         |             +            |  -  |        +        |
 
 
 **+** supported on sensor and implemented in driver
@@ -58,6 +63,15 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
 
 ## Implemented resolutions, frame rate, number of MIPI CSI lanes and bpp
+
+**IMX283**
+
+| MODE | RESOLUTION | MOD-DESCRIPTION        | FPS -  4lane/10b | FPS -  4lane/12b |
+| ---- | ---------- | ---------------------- | ---------------- |----------------- |
+| 0    | 5496x3694  | FULL_PIX               | 24.71            | 24.71            |
+| 1    | 5496x3112  | CROP                   | 29.66            | -                |
+| 2    | 3840x2160  | CROP                   | 42.67            | -                |
+| 3    | 1920x1080  | BINNING H2V2 + CROP    | -                | 59.95            |
 
 **IMX296**
 
@@ -190,6 +204,15 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
 
 **IMX678**
+
+| MODE | RESOLUTION | MOD-DESCRIPTION | FPS -  2lane/10b | FPS -  2lane/12b | FPS -  4lane/10b | FPS -  4lane/12b |
+| ---- | ---------- | --------------- | ---------------- | ---------------- | ---------------- | ---------------- |
+| 0    | 3856x2180  | FULL_PIX        | 30.00            | 30.00            | 72.05            | 60.00            |
+| 1    | 2608x1964  | CROP            | 33.19            | 33.19            | 79.70            | 66.37            |
+| 2    | 1920x1080  | CROP            | 58.70            | 58.70            | 140.97           | 117.39           |
+| 3    | 1928x1090  | BINNING H2V2    | -                | 30.00            | -                | 60.00            |
+
+**IMX838**
 
 | MODE | RESOLUTION | MOD-DESCRIPTION | FPS -  2lane/10b | FPS -  2lane/12b | FPS -  4lane/10b | FPS -  4lane/12b |
 | ---- | ---------- | --------------- | ---------------- | ---------------- | ---------------- | ---------------- |
