@@ -4,27 +4,27 @@ Supported FPAs on Jetson AGX Orin developer kit: **FPA-4.A/AGX** and **FPA-4.A/T
 
 Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
-| Framos Sensor module  | Jetson AGX Orin developer kit | Jetson Orin Nano / NX developer kit | GMSL supported |
-|-----------------------|-------------------------------|-------------------------------------|----------------|
-| IMX283                |               +               |                 +                   |        +       |
-| IMX296                |               +               |                 +                   |        +       |
-| IMX304                |               +               |                 -                   |        +       |
-| IMX335                |               +               |                 +                   |        +       |
-| IMX412                |               +               |                 +                   |        +       |
-| IMX464                |               +               |                 +                   |        +       |
-| IMX530                |               +               |                 -                   |        +       |
-| IMX565                |               +               |                 +                   |        +       |
-| IMX568                |               +               |                 +                   |        +       |
-| IMX577                |               +               |                 +                   |        +       |
-| IMX585                |               +               |                 +                   |        +       |
-| IMX636                |               +               |                 -                   |        -       |
-| IMX662                |               +               |                 +                   |        +       |
-| IMX675                |               +               |                 +                   |        +       |
-| IMX676                |               +               |                 +                   |        +       |
-| IMX678                |               +               |                 +                   |        +       |
-| IMX838                |               +               |                 +                   |        +       |
-| IMX715                |               +               |                 +                   |        +       |
-| IMX900                |               +               |                 +                   |        +       |
+| Framos Sensor module  | Jetson AGX MIPI Thor | GMSL supported |
+|-----------------------|----------------------|----------------|
+| IMX283                |          +           |        +       |
+| IMX296                |          +           |        +       |
+| IMX304                |          +           |        +       |
+| IMX335                |          +           |        +       |
+| IMX412                |          +           |        +       |
+| IMX464                |          +           |        +       |
+| IMX530                |          +           |        +       |
+| IMX565                |          +           |        +       |
+| IMX568                |          +           |        +       |
+| IMX577                |          +           |        +       |
+| IMX585                |          +           |        +       |
+| IMX636                |          -           |        -       |
+| IMX662                |          +           |        +       |
+| IMX675                |          +           |        +       |
+| IMX676                |          +           |        +       |
+| IMX678                |          +           |        +       |
+| IMX838                |          +           |        +       |
+| IMX715                |          +           |        +       |
+| IMX900                |          +           |        +       |
 
 ## Driver features
 
