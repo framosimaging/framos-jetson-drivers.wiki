@@ -71,7 +71,7 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 **IMX06A**
 | MODE | RESOLUTION | MOD-DESCRIPTION        | FPS -  4lane/10b | FPS -  4lane/12b |
 | ---- | ---------- | ---------------------- | ---------------- |----------------- |
-| 0    | 8192x6144  | FULL_PIX               | 15.76            | 13.86            |
+| 0    | 8192x6144  | FULL PIX               | 15.76            | 13.86            |
 | 1    | 4096x3072  | 4-2 ADJ BINNING        | 53.35            | 53.35            |
 | 2    | 8192x3072  | CROP                   | 30.46            | 26.77            |
 | 3    | 3840x2160  | 4-2 ADJ BINNING + CROP | 74.58            | 74.58            |
