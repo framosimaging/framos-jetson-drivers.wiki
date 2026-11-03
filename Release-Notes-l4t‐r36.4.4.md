@@ -33,6 +33,7 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
 | Framos Sensor module  | Gain(Analog/Digital) | Frame Rate | Exposure | Black Level | Test Pattern | Data Rate | Master/Master Synchronization | Master/Slave Synchronization | *Fast Trigger Mode | *Sequential Trigger Mode | HDR | Conversion gain |
 |-----------------------|----------------------|------------|----------|-------------|--------------|-----------|-------------------------------|------------------------------|--------------------|--------------------------|-----|-----------------|
+| IMX06A       |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               /              |          /         |             /            |  /  |        /        |
 | IMX283                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               /              |          /         |             /            |  /  |        /        |
 | IMX296                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          +         |             +            |  /  |        /        |
 | IMX304                |           +          |      +     |     +    |      +      |       +      |     -     |               /               |               +              |          -         |             -            |  /  |        /        |
