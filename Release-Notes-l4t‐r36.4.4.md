@@ -6,6 +6,7 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
 | Framos Sensor module  | Jetson AGX Orin developer kit | Jetson Orin Nano / NX developer kit | GMSL supported |
 |-----------------------|-------------------------------|-------------------------------------|----------------|
+| IMX06A                |               +               |                 +  **               |        +       |
 | IMX283                |               +               |                 +                   |        +       |
 | IMX296                |               +               |                 +                   |        +       |
 | IMX304                |               +               |                 -                   |        +       |
@@ -25,6 +26,8 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 | IMX838                |               +               |                 +                   |        +       |
 | IMX715                |               +               |                 +                   |        +       |
 | IMX900                |               +               |                 +                   |        +       |
+
++** limited support
 
 ## Driver features
 
