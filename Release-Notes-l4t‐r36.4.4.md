@@ -26,6 +26,7 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 | IMX838                |               +               |                 +                   |        +       |
 | IMX715                |               +               |                 +                   |        +       |
 | IMX900                |               +               |                 +                   |        +       |
+| VB1943/VB5943         |               +               |                 +                   |        +       |
 
 +** limited support
 
@@ -53,6 +54,7 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 | IMX715                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |        /        |
 | IMX838                |           +          |      +     |     +    |      +      |       +      |     +     |               +               |               +              |          /         |             /            |  -  |        +        |
 | IMX900                |           +          |      +     |     +    |      +      |       +      |     +     |               /               |               +              |          +         |             +            |  -  |        +        |
+| VB1943/VB5943         |           +          |      +     |     +    |      +      |       +      |     -     |               /               |               +              |          /         |             /            |  -  |        /        |
 
 
 **+** supported on sensor and implemented in driver
@@ -255,6 +257,20 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 | 2    | 1032x776   | SUBSAMPLING 1/2 (MONOCHROME) | 255.96         | 217.11          | 187.86          | 396.52         | 351.33          | 249.43          | 396.52         | 376.35          | 249.43          |
 | 3    | 2064x154   | SUBSAMPLING 1/10             | 485.60         | 419.74          | 368.71          | 655.74         | 631.53          | 452.50          | 655.74         | 631.53          | 452.50          |
 | 4    | 1024x720   | 2x2 AVERAGING + CROP (MONOCHROME)               | 255.96         | 217.11          | 187.86          | 396.52         | 351.33          | 249.43          | 396.52         | 376.35          | 249.43          |
+
+
+**VB1943/VB5943**
+
+| MODE | RESOLUTION | MOD-DESCRIPTION | FPS - 2lane/10b GS | FPS - 2lane/10b RS | FPS - 2lane/12b RS | FPS - 4lane/10b GS | FPS - 4lane/10b RS | FPS - 4lane/12b RS |
+| ---- | ---------- | --------------- | ------------------ | ------------------ | ------------------ | ------------------ | ------------------ | ------------------ |
+| 0    | 2560x1984  | FULL_PIX        | 50.00              | 25.00              | 22.48              | 100.01             | 50.00              | 50.00              |
+| 1    | 2064x1552  | CROP            | 50.00              | 25.00              | 22.48              | 100.01             | 50.00              | 50.00              |
+| 2    | 1920x1080  | CROP            | 50.00              | 25.00              | 22.48              | 100.01             | 50.00              | 50.00              |
+
+GS - Global Shutter, RS - Rolling Shutter (selected with the "Global/Rolling Shutter Mode" control)
+
+- 12-bit modes support Rolling Shutter only (Global Shutter is switched to Rolling Shutter automatically)
+- NIR output ("RGB-NIR/RGB/NIR Mode" control) is available only in Global Shutter 10-bit mode, otherwise it falls back to RGB-NIR
 
 
 
