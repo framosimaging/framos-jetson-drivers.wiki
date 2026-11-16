@@ -13,8 +13,6 @@ Prerequisites:
          ./source_sync.sh -k -t jetson_39.2.1
          ```
 
-- Downloaded & Extracted Toolchain - refer to the "Jetson Linux Toolchain" chapter in the Nvidia Jetson Development Guide. ["Crosstool-NG Toolchain gcc" Direct Download link](https://developer.nvidia.com/downloads/embedded/L4T/r38_Release_v2.0/release/x-tools.tbz2)
-
 - Run a script from Nvidia that installs the packages required for flashing:
     ```
     sudo <install-path>/Linux_for_Tegra/tools/l4t_flash_prerequisites.sh
@@ -23,6 +21,9 @@ Prerequisites:
     ```
     sudo apt install flex bison libssl-dev
     ```
+
+- Downloaded & Extracted Toolchain - refer to the "Jetson Linux Toolchain" chapter in the Nvidia Jetson Development Guide. ["Crosstool-NG Toolchain gcc" Direct Download link](https://developer.nvidia.com/downloads/embedded/L4T/r38_Release_v2.0/release/x-tools.tbz2)
+
 
 1. Export full path of *Linux_for_tegra*, *Linux_for_Tegra source* and *toolchain* directories:
     ```
