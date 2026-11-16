@@ -8,12 +8,12 @@ Prerequisites:
     cd <install-path>/Linux_for_Tegra/source
     ./source_sync.sh -k -t <Nvidia tag>
     ```
-    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to "Nvidia tag" jetson_36.4.3
+    - **Example:** For Jetpack/L4T version 7.2.1/39.2.1 checkout to "Nvidia tag" jetson_39.2.1
          ```
-         ./source_sync.sh -k -t jetson_36.4.3
+         ./source_sync.sh -k -t jetson_39.2.1
          ```
 
-- Downloaded & Extracted Toolchain - refer to the "Jetson Linux Toolchain" chapter in the Nvidia Jetson Development Guide. [Bootlin Toolchain GCC 11.3 Direct Download link](https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/toolchain/aarch64--glibc--stable-2022.08-1.tar.bz2)
+- Downloaded & Extracted Toolchain - refer to the "Jetson Linux Toolchain" chapter in the Nvidia Jetson Development Guide. ["Crosstool-NG Toolchain gcc" Direct Download link](https://developer.nvidia.com/downloads/embedded/L4T/r38_Release_v2.0/release/x-tools.tbz2)
 
 - Run a script from Nvidia that installs the packages required for flashing:
     ```
@@ -37,12 +37,12 @@ Prerequisites:
     git clone https://github.com/framosimaging/framos-jetson-drivers.git
     ```
 3. Checkout to the "Framos branch" depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
-    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to Framos branch l4t-r36.4.3
+    - **Example:** For Jetpack/L4T version 7.2.1/39.2.1 checkout to Framos branch l4t-r39.2.1
 
        ```
        cd ~/framos-jetson-drivers
 
-       git checkout l4t-r36.4.3
+       git checkout l4t-r39.2.1
        ```
      - "Framos branch" for desired Jetpack/L4T version can be found in [Short procedure table](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure)
 
@@ -55,35 +55,31 @@ Prerequisites:
     ```
     cp ~/framos-jetson-drivers/build/cross-compile_build.sh $L4T_DIR
     ```
-6. [Only for JetPack 6.0 (L4T 36.3)] Copy kernel fix provided by NVIDIA [here](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834)
-    ```
-    cp ~/framos-jetson-drivers/source/kernel/kernel-jammy-src/drivers/of/address.c $L4T_SOURCE/kernel/kernel-jammy-src/drivers/of/
-    ```
-7. Cross-compile kernel image, kernel modules(nvidia-oot) and device tree overlays
+6. Cross-compile kernel image, kernel modules(nvidia-oot) and device tree overlays
     ```
     cd $L4T_DIR
 
     source cross-compile_build.sh
     build_all
     ```
-8. Install kernel image, kernel modules(nvidia-oot) and device tree overlays to the $L4T_DIR/rootfs
+7. Install kernel image, kernel modules(nvidia-oot) and device tree overlays to the $L4T_DIR/rootfs
     ```
     install_all
     ```
-9. Copy scripts for configuration of Image Sensors to $L4T_DIR/rootfs/usr/bin/ :
+8. Copy scripts for configuration of Image Sensors to $L4T_DIR/rootfs/usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/jetson-config-camera*.py $L4T_DIR/rootfs/usr/bin/.
     ```
-10. Copy scripts for CrossLink configuration to $L4T_DIR/rootfs/usr/bin/ :
+9. Copy scripts for CrossLink configuration to $L4T_DIR/rootfs/usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/crosslink_configurator $L4T_DIR/rootfs/usr/bin/.
     ```
-11. Copy firmware for CrossLink to $L4T_DIR/rootfs/opt/framos/ :
+10. Copy firmware for CrossLink to $L4T_DIR/rootfs/opt/framos/ :
     ```
     sudo mkdir $L4T_DIR/rootfs/opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware $L4T_DIR/rootfs/opt/framos/.
     ```
-12. Flash Jetson platform (Target System)
+11. Flash Jetson platform (Target System)
    - for AGX Orin Developer Kit
         ```
         cd $L4T_DIR
