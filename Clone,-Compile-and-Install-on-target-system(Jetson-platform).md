@@ -13,12 +13,12 @@ Prerequisites:
     git clone https://github.com/framosimaging/framos-jetson-drivers.git
     ```
 2. Checkout to the "Framos branch" depending on which version of the Nvidia JetPack(L4T) you flashed the platform with
-    - **Example:** For Jetpack/L4T version 6.2/36.4.3 checkout to Framos branch l4t-r36.4.3
+    - **Example:** For Jetpack/L4T version 7.2.1/39.2.1 checkout to Framos branch l4t-r39.2.1
 
        ```
        cd ~/framos-jetson-drivers
 
-       git checkout l4t-r36.4.3
+       git checkout l4t-r39.2.1
        ```
      - "Framos branch" for desired Jetpack/L4T version can be found in [Short procedure table](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure)
 
@@ -35,21 +35,15 @@ Prerequisites:
     ```
     NOTE: After installation, nvidia-oot kernel modules are installed in */lib/modules/.../updates/...* and device tree overlays in */boot/framos/dtbo/...*
 
-5. [Only for JetPack 6.0 (L4T 36.3)] Copy the kernel Image that contains the [bug-fix](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834) from NVIDIA.
-   It is recommended to backup original Image beforehand and uncomment backup options in /boot/extlinux/extlinux.conf
-    ```
-    sudo cp ~/framos-jetson-drivers/build/Image /boot/
-    ```
-
-6. Copy scripts for configuration of Image Sensors to /usr/bin/ :
+5. Copy scripts for configuration of Image Sensors to /usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/jetson-config-camera*.py /usr/bin/.
     ```
-7. Copy scripts for CrossLink configuration to /usr/bin/ :
+6. Copy scripts for CrossLink configuration to /usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/crosslink_configurator /usr/bin/.
     ```
-8. Copy firmware for CrossLink to /opt/framos/ :
+7. Copy firmware for CrossLink to /opt/framos/ :
     ```
     sudo mkdir /opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware /opt/framos/.
