@@ -13,6 +13,18 @@ It assumes a fully setup L4T environment including appropriately setup device dr
 
 **Note**: All command instructions in this user guide are performed on the target Jetson device.
 
+**Note**: [Only for JetPack 7.2.1 (L4T 39.2.1)] To use .isp files instead of .nito files on L4T 39.2.1, you need to install the Nvidia hotfix on the platform. The hotfix is ​​located at: [Jetpack Customer IQ Migration Tools ](https://developer.nvidia.com/downloads/embedded/l4t/r39_release_v2.1/jetson_customer_iq_migration_tools_r39.2.1_jp_7.2.1_ga.zip). Unpack it and install it according to the instructions found inside. After the successful installation of the hotfix, configure the following:
+
+    ```
+    sudo mkdir -p /etc/systemd/system/nvargus-daemon.service.d
+    sudo tee /etc/systemd/system/nvargus-daemon.service.d/override.conf <<'EOF'
+    [Service]
+    Environment=NVCAMERA_NITO_PATH=CONFIG
+    Environment=NVCAMERA_NITO_DUMP_PATH=0
+    EOF
+    sudo systemctl daemon-reload
+    sudo systemctl restart nvargus-daemon
+    ```
 
 ## 1. Apply ISP override patch
 
