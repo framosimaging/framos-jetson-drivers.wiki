@@ -4,9 +4,8 @@
 		- [1.1.1 Platform Preparations](#111-platform-preparations)
 		- [1.1.2 Mounting and Exchanging FSM on Target Board](#112-mounting-and-exchanging-fsm-on-target-board)
 	- [1.2 Get and Install Framos drivers](#12-get-and-install-framos-drivers)
-		- [1.2.1 Install binaries‐debian on target system(Jetson platform)](#121-install-binariesdebian-on-target-systemjetson-platform)
-		- [1.2.2 Clone, Compile and Install on target system(Jetson platform)](#122-clone-compile-and-install-on-target-systemjetson-platform)
-		- [1.2.3 Clone, Cross-Compile, Install and Flash on host system(Ubuntu 22.04)](#123-clone-cross-compile-install-and-flash-on-host-systemubuntu-2204)
+		- [1.2.1 Clone, Compile and Install on target system(Jetson platform)](#121-clone-compile-and-install-on-target-systemjetson-platform)
+		- [1.2.2 Clone, Cross-Compile, Install and Flash on host system(Ubuntu 2x.xx)](#122-clone-cross-compile-install-and-flash-on-host-systemubuntu-2xxx)
 	- [1.3 Configuration of Image Sensors on the Jetson platform(Target System)](#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
 	    - [1.3.1 Interactive version](#131-interactive-version)
 	    - [1.3.2 Command line version](#132-command-line-version)
@@ -50,7 +49,7 @@ This document contains driver installation instructions for FRAMOS Sensor Module
 ### 1.1.1 Platform Preparations
 
 Image processing and displaying consumes most of the CPUs power. To increase the performance of applications and overall performance, CPU boost is a viable option.
-Power modes and efficiency of the mode is described in [Development Guide L4T r36.3](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/index.html) or [Development Guide L4T r36.4](https://docs.nvidia.com/jetson/archives/r36.4/DeveloperGuide/index.html), chapter "Platform Power and Performance".
+Power modes and efficiency of the mode is described in Development Guide, chapter "Platform Power and Performance".
 
 ### 1.1.2 Mounting and Exchanging FSM on Target Board
 **CAUTION:** Not following this procedure may cause permanent damage to the image sensor module!
@@ -68,31 +67,17 @@ Procedure:
 3. Replug DC power and power on the Target.
 
 ## 1.2 Get and Install Framos drivers
-Three methods:
-* Install binaries‐debian on target system(Jetson platform)
+Two methods:
 * Clone, Compile and Install on target system(Jetson platform)
-* Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)
+* Clone, Cross-Compile, Install and flash on host system(Ubuntu 2x.xx)
 
 The user chooses which of the three methods he wants to use.
 
 
-### 1.2.1 Install binaries‐debian on target system(Jetson platform)
+### 1.2.1 Clone, Compile and Install on target system(Jetson platform)
 
 Prerequisites:
-- Nvidia Jetson platform (Target System) flashed with clean Nvidia JetPack 6.0 (L4T 36.3) or JetPack 6.1 (L4T 36.4)
-- Nvidia Jetson platform (Target System) connected to Internet
-
-1. Download ` framos-drivers_*_arm64.deb ` Debian file from [release page](https://github.com/framosimaging/framos-jetson-drivers/releases) to target system(Jetson platform).
-
-2. Install Debian file:
-    ```
-    sudo apt install ./framos-drivers_*_arm64.deb
-    ```
-
-### 1.2.2 Clone, Compile and Install on target system(Jetson platform)
-
-Prerequisites:
-- Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 6.0 (L4T 36.3) or 6.1 (L4T 36.4)
+- Nvidia Jetson platform (Target System) flashed with Nvidia JetPack 7.2.1 (L4T 39.2.1)
 - Nvidia Jetson platform (Target System) connected to Internet
 - Install packages required for building:
     ```
@@ -110,13 +95,7 @@ Prerequisites:
     ```
     cd ~/framos-jetson-drivers
 
-    git checkout l4t-r36.3
-    ```
-   or
-    ```
-    cd ~/framos-jetson-drivers
-
-    git checkout l4t-r36.4
+    git checkout l4t-r39.2.1
     ```
 
 3. Compile kernel modules(nvidia-oot) and device tree overlays
@@ -132,43 +111,32 @@ Prerequisites:
     ```
     NOTE: After installation, nvidia-oot kernel modules are installed in */lib/modules/.../updates/...* and device tree overlays in */boot/framos/dtbo/...*
 
-5. [Only for JetPack 6.0 (L4T 36.3)] Copy the kernel Image that contains the [bug-fix](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834) from NVIDIA.
-   It is recommended to backup original Image beforehand and uncomment backup options in /boot/extlinux/extlinux.conf
-    ```
-    sudo cp ~/framos-jetson-drivers/build/Image /boot/
-    ```
-
-6. Copy scripts for configuration of Image Sensors to /usr/bin/ :
+5. Copy scripts for configuration of Image Sensors to /usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/jetson-config-camera*.py /usr/bin/.
     ```
-7. Copy scripts for CrossLink configuration to /usr/bin/ :
+6. Copy scripts for CrossLink configuration to /usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/crosslink_configurator /usr/bin/.
     ```
-8. Copy firmware for CrossLink to /opt/framos/ :
+7. Copy firmware for CrossLink to /opt/framos/ :
     ```
     sudo mkdir /opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware /opt/framos/.
     ```
-9. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
+8. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
 
-### 1.2.3 Clone, Cross-Compile, Install and flash on host system(Ubuntu 22.04)
+### 1.2.2 Clone, Cross-Compile, Install and flash on host system(Ubuntu 2x.xx)
 
 Prerequisites:
-- Installed Ubuntu 22.04 OS on Host System.
-- Installed Nvidia JetPack 6.0 - It can be downloaded from [SDK Manager](https://developer.nvidia.com/embedded/downloads#?search=SDK) with its [SDK Manager Download Instructions](https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html). Log in required.
-- Downloaded Kernel Source L4T 36.3 or L4T 36.4 - refer to "Kernel Customization" chapter in Nvidia Jetson Development Guide. It is recommended to follow the instructions in the "Obtaining the Kernel Sources" section. Checkout every git repository to initial commit of L4T r36.3 (tag: jetson_36.3) or L4T r36.4 (tag: jetson_36.4).
+- Installed Ubuntu 2x.xx OS on Host System.
+- Installed Nvidia JetPack 7.2.1 - It can be downloaded from [SDK Manager](https://developer.nvidia.com/embedded/downloads#?search=SDK) with its [SDK Manager Download Instructions](https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html). Log in required.
+- Downloaded Kernel Source L4T 39.2.1 - refer to "Kernel Customization" chapter in Nvidia Jetson Development Guide. It is recommended to follow the instructions in the "Obtaining the Kernel Sources" section. Checkout every git repository to initial commit of L4T r39.2.1 (tag: jetson_39.2.1).
     ```
     cd <install-path>/Linux_for_Tegra/source
-    ./source_sync.sh -k -t jetson_36.3
+    ./source_sync.sh -k -t jetson_39.2.1
     ```
-    or
-    ```
-    cd <install-path>/Linux_for_Tegra/source
-    ./source_sync.sh -k -t jetson_36.4
-    ```
-- Downloaded & Extracted Toolchain - refer to the "Jetson Linux Toolchain" chapter in the Nvidia Jetson Development Guide. [Bootlin Toolchain GCC 11.3 Direct Download link](https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/toolchain/aarch64--glibc--stable-2022.08-1.tar.bz2)
+- Downloaded & Extracted Toolchain - refer to the "Jetson Linux Toolchain" chapter in the Nvidia Jetson Development Guide. ["Crosstool-NG Toolchain gcc" Direct Download link](https://developer.nvidia.com/downloads/embedded/L4T/r38_Release_v2.0/release/x-tools.tbz2)
 
 
 - Run a script from Nvidia that installs the packages required for flashing:
@@ -196,13 +164,7 @@ Prerequisites:
     ```
     cd ~/framos-jetson-drivers
 
-    git checkout l4t-r36.3
-    ```
-   or
-    ```
-    cd ~/framos-jetson-drivers
-
-    git checkout l4t-r36.4
+    git checkout l4t-r39.2.1
     ```
 4. Copy & replace Nvidia clean L4T source files & folders with Framos modified files & folders from github
     ```
@@ -213,36 +175,32 @@ Prerequisites:
     ```
     cp ~/framos-jetson-drivers/build/cross-compile_build.sh $L4T_DIR
     ```
-6. [Only for JetPack 6.0 (L4T 36.3)] Copy kernel fix provided by NVIDIA [here](https://forums.developer.nvidia.com/t/camera-vi-jp-6-0-r36-3-fixes-for-raw-image-corruption-line-artifacts-through-vi-mode/299834)
-    ```
-    cp ~/framos-jetson-drivers/source/kernel/kernel-jammy-src/drivers/of/address.c $L4T_SOURCE/kernel/kernel-jammy-src/drivers/of/
-    ```
 
-7. Cross-compile kernel image, kernel modules(nvidia-oot) and device tree overlays
+6. Cross-compile kernel image, kernel modules(nvidia-oot) and device tree overlays
     ```
     cd $L4T_DIR
 
     source cross-compile_build.sh
     build_all
     ```
-8. Install kernel image, kernel modules(nvidia-oot) and device tree overlays to the $L4T_DIR/rootfs
+7. Install kernel image, kernel modules(nvidia-oot) and device tree overlays to the $L4T_DIR/rootfs
     ```
     install_all
     ```
-9. Copy scripts for configuration of Image Sensors to $L4T_DIR/rootfs/usr/bin/ :
+8. Copy scripts for configuration of Image Sensors to $L4T_DIR/rootfs/usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/jetson-config-camera*.py $L4T_DIR/rootfs/usr/bin/.
     ```
-10. Copy scripts for CrossLink configuration to $L4T_DIR/rootfs/usr/bin/ :
+9. Copy scripts for CrossLink configuration to $L4T_DIR/rootfs/usr/bin/ :
     ```
     sudo cp ~/framos-jetson-drivers/tools/crosslink_configurator $L4T_DIR/rootfs/usr/bin/.
     ```
-11. Copy firmware for CrossLink to $L4T_DIR/rootfs/opt/framos/ :
+10. Copy firmware for CrossLink to $L4T_DIR/rootfs/opt/framos/ :
     ```
     sudo mkdir $L4T_DIR/rootfs/opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware $L4T_DIR/rootfs/opt/framos/.
     ```
-12. Flash Jetson platform (Target System)
+11. Flash Jetson platform (Target System)
    - for AGX Orin Developer Kit
         ```
         cd $L4T_DIR
@@ -261,7 +219,7 @@ Prerequisites:
         
         sudo ./flash.sh jetson-orin-nano-devkit-nvme internal
         ```
-13. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
+12. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
 
 ## 1.3 Configuration of Image Sensors on the Jetson platform(Target System)
 The device tree overlay is used for configuration of Jetson platforms, and it must be applied before using the image sensor. The device tree overlay file defines FPA, sensor, connector on which the sensor will be used and number of CSI lanes. The overlay files are automatically installed to the `/boot/framos/dtbo` directory with the image sensor driver package. The overlays can be applied with the `jetson-config-camera` tool, which is available in two versions: interactive and command line. Both versions are located in the  `/usr/bin` directory.
