@@ -24,7 +24,7 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 | IMX838                |               +               |                 +                   |        +       |
 | IMX715                |               +               |                 +                   |        +       |
 | IMX900                |               +               |                 +                   |        +       |
-
+** IMX06A and VB1943/VB5943 will soon be supported on L4T-r39.2.1
 
 ## Driver features
 
