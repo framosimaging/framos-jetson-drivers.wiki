@@ -28,7 +28,7 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
 ## Driver features
 
-| Framos Sensor module  | Gain(Analog/Digital) | Frame Rate | Exposure | Black Level | Test Pattern | Data Rate | Master/Master Synchronization | Master/Slave Synchronization | *Fast Trigger Mode | *Sequential Trigger Mode | HDR | Conversion gain |
+| Framos Sensor module  | Gain(Analog/Digital) | Frame Rate | Exposure | Black Level | Test Pattern | Data Rate | Master/Master Synchronization | **Master/Slave Synchronization | *Fast Trigger Mode | *Sequential Trigger Mode | HDR | Conversion gain |
 |-----------------------|----------------------|------------|----------|-------------|--------------|-----------|-------------------------------|------------------------------|--------------------|--------------------------|-----|-----------------|
 | IMX283                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               /              |          /         |             /            |  /  |        /        |
 | IMX296                |           +          |      +     |     +    |      +      |       +      |     /     |               /               |               +              |          +         |             +            |  /  |        /        |
@@ -59,6 +59,8 @@ Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 **/** not supported on sensor
 
 *Fast Trigger Mode & *Sequential Trigger Mode - require an external XTRIG signal from, for example, a function generator, etc
+
+**Master/Slave Synchronization - Not supported via GMSL
 
 
 ## Implemented resolutions, frame rate, number of MIPI CSI lanes and bpp
