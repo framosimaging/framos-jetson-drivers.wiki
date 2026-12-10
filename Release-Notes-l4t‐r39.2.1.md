@@ -4,26 +4,28 @@ Supported FPAs on Jetson AGX Orin developer kit: **FPA-4.A/AGX** and **FPA-4.A/T
 
 Supported FPA on Jetson Orin Nano / NX developer kit: **FPA-A/P22**
 
-| Framos Sensor module  | Jetson AGX Orin developer kit | Jetson Orin Nano / NX developer kit | GMSL supported |
-|-----------------------|-------------------------------|-------------------------------------|----------------|
-| IMX283                |               +               |                 +                   |        +       |
-| IMX296                |               +               |                 +                   |        +       |
-| IMX304                |               +               |                 -                   |        +       |
-| IMX335                |               +               |                 +                   |        +       |
-| IMX412                |               +               |                 +                   |        +       |
-| IMX464                |               +               |                 +                   |        +       |
-| IMX530                |               +               |                 -                   |        +       |
-| IMX565                |               +               |                 +                   |        +       |
-| IMX568                |               +               |                 +                   |        +       |
-| IMX577                |               +               |                 +                   |        +       |
-| IMX585                |               +               |                 +                   |        +       |
-| IMX662                |               +               |                 +                   |        +       |
-| IMX675                |               +               |                 +                   |        +       |
-| IMX676                |               +               |                 +                   |        +       |
-| IMX678                |               +               |                 +                   |        +       |
-| IMX838                |               +               |                 +                   |        +       |
-| IMX715                |               +               |                 +                   |        +       |
-| IMX900                |               +               |                 +                   |        +       |
+Supported FPAs on Jetson Thor SOM + CTI Gauntlet carrier board: **FPA-4.A/AGX**
+
+| Framos Sensor module  | Jetson AGX Orin developer kit | Jetson Orin Nano / NX developer kit | Jetson Thor SOM + CTI Gauntlet carrier b. | GMSL supported|
+|-----------------------|-------------------------------|-------------------------------------|-------------------------------------------|---------------|
+| IMX283                |               +               |                 +                   |                     +                     |       +       |
+| IMX296                |               +               |                 +                   |                     +                     |       +       |
+| IMX304                |               +               |                 -                   |                     +                     |       +       |
+| IMX335                |               +               |                 +                   |                     +                     |       +       |
+| IMX412                |               +               |                 +                   |                     +                     |       +       |
+| IMX464                |               +               |                 +                   |                     +                     |       +       |
+| IMX530                |               +               |                 -                   |                     +                     |       +       |
+| IMX565                |               +               |                 +                   |                     +                     |       +       |
+| IMX568                |               +               |                 +                   |                     +                     |       +       |
+| IMX577                |               +               |                 +                   |                     +                     |       +       |
+| IMX585                |               +               |                 +                   |                     +                     |       +       |
+| IMX662                |               +               |                 +                   |                     +                     |       +       |
+| IMX675                |               +               |                 +                   |                     +                     |       +       |
+| IMX676                |               +               |                 +                   |                     +                     |       +       |
+| IMX678                |               +               |                 +                   |                     +                     |       +       |
+| IMX838                |               +               |                 +                   |                     +                     |       +       |
+| IMX715                |               +               |                 +                   |                     +                     |       +       |
+| IMX900                |               +               |                 +                   |                     +                     |       +       |
 ** IMX06A and VB1943/VB5943 will soon be supported on L4T-r39.2.1
 
 ## Driver features
