@@ -48,3 +48,10 @@ Prerequisites:
     sudo mkdir /opt/framos
     sudo cp -r ~/framos-jetson-drivers/firmware /opt/framos/.
     ```
+8. [**Only for Thor + CTI Gauntlet**] Remove files: "framos_common.ko", "max96792.ko" & "max96793.ko" if they exists. These files come with the CTI BSP and are outdated.
+    ```
+    cd /lib/modules/6.8.12-1021-tegra/updates/drivers/media/i2c
+    sudo rm framos_common.ko
+    sudo rm max96792.ko
+    sudo rm max96793.ko
+    ```
