@@ -5,7 +5,7 @@ sudo jetson-config-camera.py
 ```
 The window, as shown below, will open in the terminal. Menus can be navigated using arrow keys and ENTER. Instructions for applying device tree overlays are displayed in the window.
 
-For Jetson AGX Orin:
+For Jetson AGX Orin or Jetson Thor + CTI Gauntlet carrier b.:
 ```
   =================== Jetson Config Camera v2.0.0 ====================
  |                                                                    |
@@ -36,7 +36,7 @@ For Jetson Orin Nano & Jetson Orin NX:
   ====================================================================
 ```
 
-Available options in the example windows above represent FRAMOS Processor Adaptor, and they are platform specific. Available options in the example windows below represent camera (sensor) connectors, and they are platform specific. On Jetson AGX Orin there are four connectors on the FPA named `J5-J8`. 
+Available options in the example windows above represent FRAMOS Processor Adaptor, and they are platform specific. Available options in the example windows below represent camera (sensor) connectors, and they are platform specific. On Jetson AGX Orin & Thor + CTI Gauntlet carrier b. there are four connectors on the FPA named `J5-J8`. 
 Jetson Orin Nano & Jetson Orin NX have two camera connectors:  `CAM0` and `CAM1`. After selecting the correct FPA and a connector, for example the `J5` on the Jetson AGX Orin, a sensor, number of lanes and GMSL configuration must be selected in following steps.
 
 ```
