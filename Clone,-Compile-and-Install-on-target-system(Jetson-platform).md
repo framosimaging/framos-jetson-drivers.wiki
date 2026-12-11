@@ -55,3 +55,10 @@ Prerequisites:
     sudo rm max96792.ko
     sudo rm max96793.ko
     ```
+9. [**Only for Thor + CTI Gauntlet**] Fixing the nvgpu stack
+    ```
+    echo nvgpu-l4t | sudo tee /etc/nvidia-gpu-driver-override
+    sudo systemctl restart nv-load-gpu-libs.service
+    sudo ldconfig
+    restart
+    ```
