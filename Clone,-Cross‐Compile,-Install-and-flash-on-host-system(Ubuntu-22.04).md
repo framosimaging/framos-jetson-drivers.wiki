@@ -24,6 +24,7 @@ Prerequisites:
 
 - Downloaded & Extracted Toolchain - refer to the "Jetson Linux Toolchain" chapter in the Nvidia Jetson Development Guide. ["Crosstool-NG Toolchain gcc" Direct Download link](https://developer.nvidia.com/downloads/embedded/L4T/r38_Release_v2.0/release/x-tools.tbz2)
 
+- [**Only for Thor + CTI Gauntlet**] Nvidia JetPack/L4T Kernel Source code patched with CTI BSP source code. For CTI BSP source code, contact Connect Tech company.
 
 1. Export full path of *Linux_for_tegra*, *Linux_for_Tegra source* and *toolchain* directories:
     ```
@@ -81,22 +82,3 @@ Prerequisites:
     sudo cp -r ~/framos-jetson-drivers/firmware $L4T_DIR/rootfs/opt/framos/.
     ```
 11. Flash Jetson platform (Target System)
-   - for AGX Orin Developer Kit
-        ```
-        cd $L4T_DIR
-
-        sudo ./flash.sh jetson-agx-orin-devkit internal
-        ```
-
-- for Orin Nano Developer Kit (**with microSD card**)
-        ```
-        cd $L4T_DIR
-
-        sudo ./flash.sh jetson-orin-nano-devkit internal
-        ```
-- for Orin Nano Developer Kit or Orin NX SOM with Orin Nano carrier board(**with NVME**)
-        ```
-        cd $L4T_DIR
-
-        sudo ./flash.sh jetson-orin-nano-devkit-nvme internal
-        ```
