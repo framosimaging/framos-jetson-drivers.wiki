@@ -1,5 +1,6 @@
 Prerequisites:
 - Nvidia Jetson platform (Target System) flashed with [Nvidia JetPack/L4T currently supported by Framos drivers](https://github.com/framosimaging/framos-jetson-drivers?tab=readme-ov-file#short-procedure)
+    - [**Only for Thor + CTI Gauntlet**] Nvidia JetPack/L4T patched with [CTI Gauntlet BSP](https://connecttech.com/ftp/Drivers/CTI-L4T-THOR-39.2.1-V001.tgz) and flashed according to instructions from BSP package
 - Nvidia Jetson platform (Target System) connected to Internet
 - Install packages required for building:
     ```
