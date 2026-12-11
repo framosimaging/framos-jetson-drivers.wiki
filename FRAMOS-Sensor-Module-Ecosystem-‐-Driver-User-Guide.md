@@ -19,10 +19,10 @@
 			- [2.2.1.2 SRAM Configuration via I2C Bus(FPA-4.A/TXA only)](#2212-sram-configuration-via-i2c-busfpa-4atxa-only)
 			- [2.2.1.3 SRAM Configuration via SPI](#2213-sram-configuration-via-spi)
 			- [2.2.1.4 Flash Programming via SPI (Permanent)](#2214-flash-programming-via-spi-permanent)
-		- [2.2.2 Configured firmware on CrossLink (AGX Orin only)](#222-configured-firmware-on-crosslink-agx-orin-only)
-		- [2.2.3 Slave mode triggering and synchronization (LVDS/SLVS sensors) (AGX Orin only)](#223-slave-mode-triggering-and-synchronization-lvdsslvs-sensors-agx-orin-only)
-		- [2.2.4 Using CrossLink with GMSL (AGX Orin only)](#224-using-crosslink-with-gmsl-agx-orin-only)
-	- [2.3 EVS Technology (AGX Orin only)](#23-evs-technology-agx-orin-only)
+		- [2.2.2 Configured firmware on CrossLink (AGX Orin & Thor only)](#222-configured-firmware-on-crosslink-agx-orin-&-thor-only)
+		- [2.2.3 Slave mode triggering and synchronization (LVDS/SLVS sensors) (AGX Orin & Thor only)](#223-slave-mode-triggering-and-synchronization-lvdsslvs-sensors-agx-orin-&-thor-only)
+		- [2.2.4 Using CrossLink with GMSL (AGX Orin & Thor only)](#224-using-crosslink-with-gmsl-agx-orin-&-thor-only)
+	- [2.3 EVS Technology (AGX Orin & Thor only)](#23-evs-technology-agx-orin-&-thor-only)
 		- [2.3.1 Crosslink-NX](#231-crosslink-nx)
 		- [2.3.2 Streaming with EVS sensor](#232-streaming-with-evs-sensor)
 		- [2.3.3 FSM EEPROM](#233-fsm-eeprom)
@@ -45,6 +45,7 @@ This document contains driver installation instructions for FRAMOS Sensor Module
   - Jetson AGX Orin
   - Jetson Orin Nano
   - Jetson Orin NX
+  - Jetson Thor SOM + CTI Gauntlet carrier board
 
 ### 1.1.1 Platform Preparations
 
@@ -201,24 +202,7 @@ Prerequisites:
     sudo cp -r ~/framos-jetson-drivers/firmware $L4T_DIR/rootfs/opt/framos/.
     ```
 11. Flash Jetson platform (Target System)
-   - for AGX Orin Developer Kit
-        ```
-        cd $L4T_DIR
-        
-        sudo ./flash.sh jetson-agx-orin-devkit internal
-        ```
-    - for Orin Nano Developer Kit (**with microSD card**)
-        ```
-        cd $L4T_DIR
-        
-        sudo ./flash.sh jetson-orin-nano-devkit internal
-        ```
-    - for Orin Nano Developer Kit or Orin NX SOM with Orin Nano carrier board(**with NVME**)
-        ```
-        cd $L4T_DIR
-        
-        sudo ./flash.sh jetson-orin-nano-devkit-nvme internal
-        ```
+
 12. [Configuration of Image Sensors on the Jetson platform (Target System)](https://github.com/framosimaging/framos-jetson-drivers/wiki/FRAMOS-Sensor-Module-Ecosystem-%E2%80%90-Driver-User-Guide#13-configuration-of-image-sensors-on-the-jetson-platformtarget-system)
 
 ## 1.3 Configuration of Image Sensors on the Jetson platform(Target System)
@@ -233,7 +217,7 @@ sudo jetson-config-camera.py
 ```
 The window, as shown below, will open in the terminal. Menus can be navigated using arrow keys and ENTER. Instructions for applying device tree overlays are displayed in the window.
 
-For Jetson AGX Orin:
+For Jetson AGX Orin & Thor:
 ```
   =================== Jetson Config Camera v2.0.0 ====================
  |                                                                    |
@@ -264,7 +248,7 @@ For Jetson Orin Nano & Jetson Orin NX:
   ====================================================================
 ```
 
-Available options in the example windows above represent FRAMOS Processor Adaptor, and they are platform specific. Available options in the example windows below represent camera (sensor) connectors, and they are platform specific. On Jetson AGX Orin there are four connectors on the FPA named `J5-J8`. 
+Available options in the example windows above represent FRAMOS Processor Adaptor, and they are platform specific. Available options in the example windows below represent camera (sensor) connectors, and they are platform specific. On Jetson AGX Orin & Thor + CTI Gauntlet b. there are four connectors on the FPA named `J5-J8`. 
 Jetson Orin Nano & Jetson Orin NX have two camera connectors:  `CAM0` and `CAM1`. After selecting the correct FPA and a connector, for example the `J5` on the Jetson AGX Orin, a sensor, number of lanes and GMSL configuration must be selected in following steps.
 
 ```
@@ -458,6 +442,7 @@ The following Nvidia Jetson platforms are supported with GMSL-mode3 (speed grade
   - Jetson AGX Orin
   - Jetson Orin Nano
   - Jetson Orin NX
+  - Jetson Thor SOM + CTI Gauntlet carrier board
 
 **Note**: GMSL-mode3 (speed grade 12 Gbps) is based on evaluation samples and is intended for evaluation purpose with special care. It is possible that it may not work properly and might not be stable under all conditions.
 
@@ -617,7 +602,7 @@ Parameters needed to run the application:
 
 To determine which I2C bus number to use, see previous [chapter](#2211-sram-configuration-via-i2c-busfpa-4aagx-only).
 
-On Jetson AGX Orin:
+On Jetson AGX Orin & Thor:
 
 To find out which CRESET_B GPIO number and gpio chip to use, run the following command from the gpiod library:
 ```
@@ -681,12 +666,12 @@ To start the stream, there is prerequisite to configure CrossLink with the right
 - **Note**: - Multistream is also supported.
 
 
-### 2.2.2 Configured firmware on CrossLink (AGX Orin only)
+### 2.2.2 Configured firmware on CrossLink (AGX Orin & Thor only)
 
 Validation of configured firmware on CrossLink is implemented because IP core is statically adjust to one image frame property. For user to validate if the right firmware configuration is configured, there is "Check Firmware Compatibility" control. Validation is performed within the start of stream process, but the user have the ability to check the configuration on "Check" property. Control will return "OK" or "Error" property depending on configuration.
 
 
-### 2.2.3 Slave mode triggering and synchronization (LVDS/SLVS sensors) (AGX Orin only)
+### 2.2.3 Slave mode triggering and synchronization (LVDS/SLVS sensors) (AGX Orin & Thor only)
 LVDS/SLVS image sensors can be set to work in master or slave mode. Master mode is set by default, but there is a possibility to control driving image sensor through specific CrossLink registers in slave mode. When slave mode is enabled, CrossLink will generate slave signals (XHS, XVS or XTRIG) according to values in registers. For that purpose, the Timing Generator module was developed inside firmware design.
 
 Also, there is a possibility to synchronize slave signals (XHS, XVS or XTRIG) to external input synchronization signal generated by an external source or some other image sensor.
@@ -702,7 +687,7 @@ There are a few controls that must be considered when setting the image sensor i
 
 More details about Timing Generator modes and registers can be found in the Timing Generator User Guide.
 
-### 2.2.4 Using CrossLink with GMSL (AGX Orin only)
+### 2.2.4 Using CrossLink with GMSL (AGX Orin & Thor only)
 The LVDS/SLVS image sensor can be used in conjunction with GMSL hardware. In that case, connect the hardware as depicted below.
 
 ```
@@ -745,7 +730,7 @@ crosslink_configurator 9 gpiochip2 2 /opt/framos/firmware/lvds2mipi_8rx_4tx_RAW1
 
  - **Note**: When using GMSL, make sure to look for tca6408_21 and not tca6408_20 while analyzing line names in gpioinfo output.
 
-## 2.3 EVS Technology (AGX Orin only)
+## 2.3 EVS Technology (AGX Orin & Thor only)
 Event-based Vision Sensor (EVS) is an image sensor which captures only changes in light intensity for each pixel separately. It transmits MIPI CSI-2 frames with variable line length. FSA module FSA-FT27/A-001 with Crosslink-NX FPGA converts a variable frame to a fixed frame size, which Jetson platforms can capture.
 
 
