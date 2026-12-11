@@ -5,7 +5,7 @@ sudo jetson-config-camera.py
 ```
 The window, as shown below, will open in the terminal. Menus can be navigated using arrow keys and ENTER. Instructions for applying device tree overlays are displayed in the window.
 
-For Jetson AGX Orin or Jetson Thor + CTI Gauntlet carrier b.:
+For Jetson AGX Orin & Jetson Thor + CTI Gauntlet carrier b.:
 ```
   =================== Jetson Config Camera v2.0.0 ====================
  |                                                                    |
