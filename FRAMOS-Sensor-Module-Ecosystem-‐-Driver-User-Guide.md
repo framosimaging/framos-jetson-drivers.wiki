@@ -401,7 +401,7 @@ sudo jetson-config-camera-cli.py -l
 In the example below, command line version of the tool is used to configure Jetson Orin Nano with IMX662 sensor on the connector CAM0 streaming on 1 lane. The overlay for a FPA device must be specified each time the tool is launched. The exact name of a FPA can be verified with the `-l` option.
 
 ```
-sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane".
+sudo jetson-config-camera-cli.py -n "Framos FPA-A/P22" "Framos IMX662-CAM0-2Lane"
 ```
 
 Multiple sensors can also be configured with the command line version of the tool. In the first example below, Jetson Orin Nano was configured with two IMX662 sensors. The second example shows usage for two different sensors.
